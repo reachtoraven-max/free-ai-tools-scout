@@ -1,0 +1,283 @@
+{
+  "reviewed_on": "2026-12-29",
+  "currency_context": "India; vendor pages may display USD or region-specific plan variants.",
+  "note": "Facts below were manually reviewed against the linked official sources on the review date. Automated checks only test whether source pages remain reachable or change; they do not re-interpret plan terms.",
+  "tools": [
+    {
+      "id": "clipchamp-personal",
+      "name": "Microsoft Clipchamp (personal)",
+      "category": "browser video editor",
+      "url": "https://app.clipchamp.com/",
+      "access_class": "free production tool",
+      "free_scope": "Free personal plan supports editing own media and free stock media, with exports up to 1080p.",
+      "watermark": "No Clipchamp watermark on exports. Premium assets/features can block export until removed or plan upgraded.",
+      "ai_generation": "Not a general text-to-video generator; use for assembling footage, titles, narration and music.",
+      "browser": "Yes; personal account in browser or Windows app.",
+      "rights": "Use own media or free stock assets; check the licence/asset label for any selected stock item.",
+      "fit": "Strong practical final-assembly option; browser-first and 1080p is suitable for Shorts.",
+      "verdict": "RECOMMENDED for final editing if the free asset library is used.",
+      "sources": [
+        {
+          "kind": "free-plan",
+          "url": "https://support.microsoft.com/en-us/clipchamp/what-clipchamp-products-are-there-and-what-s-their-cost"
+        },
+        {
+          "kind": "watermark",
+          "url": "https://support.microsoft.com/en-us/clipchamp/does-clipchamp-add-a-watermark-to-videos"
+        }
+      ]
+    },
+    {
+      "id": "invideo-manual-editor",
+      "name": "InVideo Editor (manual timeline)",
+      "category": "browser video editor",
+      "url": "https://invideo.io/",
+      "access_class": "free production tool with AI-credit boundary",
+      "free_scope": "Manual timeline editing and free exports are available without a watermark. AI agent analysis/editing and AI-generated media consume credits.",
+      "watermark": "No watermark on manual free-editor exports according to the official FAQ.",
+      "ai_generation": "AI Agent operations and generated media use credits; do not trigger these while the account is out of credits.",
+      "browser": "Yes.",
+      "rights": "Check licences for any stock/media item included in a project; this listing only confirms the editor/export pricing statement.",
+      "fit": "Useful for editing existing/licensed footage without invoking its credit-consuming AI agent.",
+      "verdict": "RECOMMENDED for manual editing only; do not use AI-agent or generation buttons.",
+      "sources": [
+        {
+          "kind": "free-editor-and-credit-boundary",
+          "url": "https://invideo.io/faq/is-invideo-editor-free-when-i-use-an-ai-editing-agent/"
+        }
+      ]
+    },
+    {
+      "id": "canva-free",
+      "name": "Canva Free",
+      "category": "design and video layout",
+      "url": "https://www.canva.com/",
+      "access_class": "free production tool with limited AI",
+      "free_scope": "India pricing page lists Free at ₹0/month, 5GB storage and limited AI allowance. Premium assets and some AI features require paid access.",
+      "watermark": "Use only Free-labelled assets and templates; check the export preview for premium elements.",
+      "ai_generation": "AI allowance is explicitly limited; the plan page does not state a dependable free video-generation quota.",
+      "browser": "Yes.",
+      "rights": "Asset-specific content licences apply; do not assume every library item is included in Free.",
+      "fit": "Strong for typography, title cards, thumbnails and graphic elements; not a confirmed unlimited cinematic video generator.",
+      "verdict": "RECOMMENDED for graphics and text treatments, not for generating the whole Short.",
+      "sources": [
+        {
+          "kind": "india-pricing",
+          "url": "https://www.canva.com/en_in/pricing/"
+        }
+      ]
+    },
+    {
+      "id": "pexels",
+      "name": "Pexels",
+      "category": "stock video and images",
+      "url": "https://www.pexels.com/videos/",
+      "access_class": "free media library",
+      "free_scope": "Photos and videos can be downloaded and used for free; attribution is not required; modification is allowed.",
+      "watermark": "No platform watermark stated for downloaded stock.",
+      "ai_generation": "Not an AI video generator; use as cinematic B-roll.",
+      "browser": "Yes.",
+      "rights": "Restrictions include selling unaltered copies, redistributing on stock platforms, implying endorsement, and certain uses of identifiable people/brands.",
+      "fit": "HIGH for ocean, storms, ships, landscapes, historic-looking atmosphere; select individual clips and retain source/creator notes.",
+      "verdict": "RECOMMENDED B-roll source; review asset-specific rights and context.",
+      "sources": [
+        {
+          "kind": "licence",
+          "url": "https://www.pexels.com/license/"
+        },
+        {
+          "kind": "video-library",
+          "url": "https://www.pexels.com/videos/"
+        }
+      ]
+    },
+    {
+      "id": "pixabay",
+      "name": "Pixabay",
+      "category": "stock video, images and audio",
+      "url": "https://pixabay.com/",
+      "access_class": "free media library",
+      "free_scope": "Official FAQ says photos, videos, music and other media are free for commercial and non-commercial use.",
+      "watermark": "No platform watermark stated for downloaded assets.",
+      "ai_generation": "Not an AI video generator; use as B-roll, images or audio.",
+      "browser": "Yes.",
+      "rights": "Depicted trademarks, privacy, publicity and other third-party rights may still apply; do not redistribute raw assets.",
+      "fit": "HIGH as a supplementary stock source; check the individual content and licence details.",
+      "verdict": "RECOMMENDED supplementary media source with asset-level review.",
+      "sources": [
+        {
+          "kind": "faq-and-licence",
+          "url": "https://pixabay.com/service/faq/"
+        },
+        {
+          "kind": "licence",
+          "url": "https://pixabay.com/service/license-summary/"
+        }
+      ]
+    },
+    {
+      "id": "veed-ai",
+      "name": "VEED AI",
+      "category": "AI short-video editing agent",
+      "url": "https://www.veed.io/ai",
+      "access_class": "free plan claim; limits and export require account test",
+      "free_scope": "VEED's 2026 launch announcement says VEED AI has a free plan and exports without a VEED watermark. The announcement does not quantify the free compute/message allowance.",
+      "watermark": "VEED AI launch claim: no VEED watermark. Generic VEED editor support documentation says ordinary free-account exports are watermarked; these appear to describe different product paths. Verify a short sample export in VEED AI specifically.",
+      "ai_generation": "Generative B-roll, images, voice and other model operations use AI compute; the product asks before costly generation. Editing uploaded footage is the lower-cost route.",
+      "browser": "Yes.",
+      "rights": "Commercial-use terms and AI-output rights were not confirmed from the cited launch announcement.",
+      "fit": "Potentially useful for cutting, captions and short-form assembly, but not approved for final production until actual quota, no-watermark export and rights are confirmed.",
+      "verdict": "TEST ONLY; do not assume it is a sustainable free full-production solution.",
+      "sources": [
+        {
+          "kind": "launch-announcement",
+          "url": "https://www.veed.io/newsroom/veed-ai-video-editing-agent"
+        },
+        {
+          "kind": "usage-and-product-details",
+          "url": "https://www.veed.io/learn/how-to-edit-a-video-with-veed-ai"
+        },
+        {
+          "kind": "generic-editor-watermark-conflict",
+          "url": "https://support.veed.io/en/articles/7056370-will-the-videos-i-created-have-a-veed-watermark-on-them"
+        }
+      ]
+    },
+    {
+      "id": "gling",
+      "name": "Gling",
+      "category": "AI-assisted editor",
+      "url": "https://www.gling.ai/",
+      "access_class": "free but watermarked",
+      "free_scope": "Official plan page states 1 hour of AI-edited media per month and unlimited video exports.",
+      "watermark": "Free MP4 exports include a watermark.",
+      "ai_generation": "AI editing/captioning features exist; not a text-to-video generation platform.",
+      "browser": "Yes.",
+      "rights": "Commercial-use rights were not established by the reviewed pricing page.",
+      "fit": "Could speed rough cuts and remove silences, but the watermark makes it unsuitable for final Raven uploads without a rights/plan change.",
+      "verdict": "NOT RECOMMENDED for final exports; optional rough-cut testing only.",
+      "sources": [
+        {
+          "kind": "pricing",
+          "url": "https://www.gling.ai/free-video-editor"
+        }
+      ]
+    },
+    {
+      "id": "fliki",
+      "name": "Fliki",
+      "category": "script-to-video and AI voice",
+      "url": "https://fliki.ai/",
+      "access_class": "free but severely restricted",
+      "free_scope": "3 credits/month; official site equates this to 3 minutes of video. Maximum 720p.",
+      "watermark": "Free exports include a Fliki watermark.",
+      "ai_generation": "Script-to-video, stock media and voice are included in free trial-scale allowance; advanced video models require paid plans.",
+      "browser": "Yes.",
+      "rights": "Commercial rights are listed on paid plans, not the Free plan.",
+      "fit": "Can make a sample or rough storyboard, but not a clean, repeatable publishing pipeline.",
+      "verdict": "NOT RECOMMENDED for final monetized Shorts.",
+      "sources": [
+        {
+          "kind": "pricing",
+          "url": "https://fliki.ai/pricing"
+        },
+        {
+          "kind": "text-to-video",
+          "url": "https://fliki.ai/features/text-to-video"
+        }
+      ]
+    },
+    {
+      "id": "heygen",
+      "name": "HeyGen",
+      "category": "avatar and AI video",
+      "url": "https://www.heygen.com/",
+      "access_class": "free but restricted",
+      "free_scope": "Free plan lists 3 videos/month, up to 1 minute each.",
+      "watermark": "Free exports are 720p with a watermark.",
+      "ai_generation": "Avatar-first videos; not a replacement for cinematic historical B-roll.",
+      "browser": "Yes.",
+      "rights": "Commercial rights not established by the reviewed Free-plan page.",
+      "fit": "Not suitable as the main cinematic documentary workflow; one-minute cap is also restrictive.",
+      "verdict": "NOT RECOMMENDED for Raven final exports.",
+      "sources": [
+        {
+          "kind": "india-pricing",
+          "url": "https://www.heygen.com/en-in/pricing"
+        },
+        {
+          "kind": "video-generator-limits",
+          "url": "https://www.heygen.com/en-in/tool/ai-video-generator"
+        }
+      ]
+    },
+    {
+      "id": "runway",
+      "name": "Runway",
+      "category": "AI video generation",
+      "url": "https://runwayml.com/",
+      "access_class": "one-time free allowance",
+      "free_scope": "Free plan includes 125 credits once; credits do not refresh monthly.",
+      "watermark": "Free-plan videos carry a Runway watermark.",
+      "ai_generation": "Some generative tools/models are available, but available free models can change.",
+      "browser": "Yes.",
+      "rights": "Review current terms and model-specific commercial permissions before use.",
+      "fit": "Useful for a limited capability test, not a recurring free production source.",
+      "verdict": "NOT RECOMMENDED as a sustainable $0 workflow.",
+      "sources": [
+        {
+          "kind": "free-plan-details",
+          "url": "https://help.runwayml.com/hc/en-us/articles/50404627334547-Free-plan-details"
+        }
+      ]
+    },
+    {
+      "id": "elevenlabs",
+      "name": "ElevenLabs",
+      "category": "voice and audio",
+      "url": "https://elevenlabs.io/",
+      "access_class": "free but non-commercial rights not included in displayed free tier",
+      "free_scope": "Free plan lists 10,000 credits/month and basic TTS, speech-to-text and sound tools.",
+      "watermark": "Not applicable to audio.",
+      "ai_generation": "Good for testing narration; credit use depends on feature.",
+      "browser": "Yes.",
+      "rights": "The pricing page lists a Commercial License under Starter, not Free. Treat Free outputs as not cleared for monetized publishing unless the current terms explicitly say otherwise.",
+      "fit": "Useful for private voice tests only; not a safe final narration choice for monetized YouTube.",
+      "verdict": "TEST ONLY; do not publish commercial content from Free without verified rights.",
+      "sources": [
+        {
+          "kind": "pricing-and-commercial-license",
+          "url": "https://elevenlabs.io/pricing"
+        }
+      ]
+    },
+    {
+      "id": "pixverse",
+      "name": "PixVerse",
+      "category": "AI video generation",
+      "url": "https://pixverse.ai/",
+      "access_class": "free daily credits; commercial restriction",
+      "free_scope": "Official PixVerse AI information page lists 60 initial credits and 30 daily credits for its Basic free plan; exact availability can vary by account and change.",
+      "watermark": "The free-plan watermark status is not sufficiently clear on the reviewed official page; verify in-app.",
+      "ai_generation": "Video generation is available through daily credits.",
+      "browser": "Yes.",
+      "rights": "Official Terms limit commercial use to paid PixVerse services for PixVerse-developed models. Free-plan output must be treated as non-commercial.",
+      "fit": "Not suitable for monetized Shorts under the published terms, even though daily credits are advertised.",
+      "verdict": "NO-GO for monetized Raven content unless official terms change.",
+      "sources": [
+        {
+          "kind": "plan-summary",
+          "url": "https://pixverse.ai/en/ai-info-page"
+        },
+        {
+          "kind": "terms-commercial-use",
+          "url": "https://pixverse.ai/en/terms-of-service"
+        },
+        {
+          "kind": "app-faq",
+          "url": "https://docs.pixverse.ai/FAQ-PixVerse-App-1533e99bf35080888cb5effee85f8289"
+        }
+      ]
+    }
+  ]
+}
