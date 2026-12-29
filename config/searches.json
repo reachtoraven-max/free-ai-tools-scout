@@ -44,6 +44,7 @@
     "browser_first": true,
     "windows_11": true,
     "chrome": true,
+    "region": "India",
     "avoid_local_install_by_default": true,
     "budget": 0,
     "youtube_shorts_vertical_9_16": true,
