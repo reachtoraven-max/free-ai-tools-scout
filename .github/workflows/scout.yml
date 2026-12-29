@@ -2,6 +2,14 @@ name: Free AI Tools Scout
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scout.py"
+      - "AGENT.md"
+      - "config/**"
+      - "tests/**"
+      - ".github/workflows/scout.yml"
   schedule:
     - cron: "30 4 * * 1"
 
@@ -15,7 +23,7 @@ concurrency:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -25,12 +33,15 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Discover candidates
+      - name: Run quality checks
+        run: python -m unittest discover -s tests -v
+
+      - name: Discover and audit
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python scout.py
 
-      - name: Commit dated report
+      - name: Commit report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -38,6 +49,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No report changes to commit."
           else
-            git commit -m "Update free AI tools scout report"
+            git commit -m "Refresh free AI tools research report"
             git push
           fi
