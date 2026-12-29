@@ -1,0 +1,69 @@
+{
+  "categories": [
+    {
+      "name": "text-to-video",
+      "queries": [
+        "open source text to video generation",
+        "video generation model inference",
+        "image to video open weights"
+      ],
+      "priority": 1
+    },
+    {
+      "name": "video-editing",
+      "queries": [
+        "open source video editor AI",
+        "AI video editing subtitles captions open source",
+        "browser based video editor free"
+      ],
+      "priority": 1
+    },
+    {
+      "name": "image-generation-and-editing",
+      "queries": [
+        "open source image generation model",
+        "AI image editing open source",
+        "image generation webui"
+      ],
+      "priority": 2
+    },
+    {
+      "name": "voice-and-audio",
+      "queries": [
+        "open source text to speech voice cloning",
+        "open source sound effects generation",
+        "open source music generation AI"
+      ],
+      "priority": 2
+    },
+    {
+      "name": "captions-and-transcription",
+      "queries": [
+        "open source speech transcription subtitles",
+        "AI subtitle generator open source"
+      ],
+      "priority": 2
+    },
+    {
+      "name": "research-and-automation",
+      "queries": [
+        "open source AI research assistant",
+        "open source AI workflow automation"
+      ],
+      "priority": 3
+    }
+  ],
+  "replacements": [
+    "Runway",
+    "Higgsfield",
+    "InVideo",
+    "Descript"
+  ],
+  "creator_constraints": {
+    "browser_first": true,
+    "windows_11": true,
+    "avoid_local_install_by_default": true,
+    "budget": 0,
+    "youtube_shorts_vertical_9_16": true
+  }
+}
