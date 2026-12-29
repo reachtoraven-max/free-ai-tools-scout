@@ -18,7 +18,7 @@ permissions:
 
 concurrency:
   group: free-ai-tools-scout
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   discover:
