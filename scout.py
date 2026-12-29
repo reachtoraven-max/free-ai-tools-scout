@@ -17,6 +17,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 ROOT = Path(__file__).resolve().parent
 CONFIG = json.loads((ROOT / "config" / "searches.json").read_text(encoding="utf-8"))
@@ -75,10 +76,24 @@ def check_official_sources(out_dir: Path) -> dict:
         "checked_utc": utc_now().date().isoformat(),
         "sources": {}
     }
+    work = []
     for tool in CATALOG["tools"]:
         for source in tool.get("sources", []):
-            url = source["url"]
-            status, body, final_url = request_bytes(url)
+            work.append((tool["id"], source.get("kind", "source"), source["url"]))
+
+    # Run independent public-page checks concurrently. A slow vendor page cannot
+    # hold up every other check; a timeout is recorded as unavailable, not free.
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futures = {
+            pool.submit(request_bytes, url, timeout=8): (tool_id, kind, url)
+            for tool_id, kind, url in work
+        }
+        for future in as_completed(futures):
+            tool_id, kind, url = futures[future]
+            try:
+                status, body, final_url = future.result()
+            except Exception as exc:
+                status, body, final_url = None, str(exc).encode("utf-8", errors="replace"), url
             digest = hashlib.sha256(body).hexdigest() if body else None
             old_digest = previous.get("sources", {}).get(url, {}).get("sha256")
             if status == 200 and body:
@@ -88,19 +103,19 @@ def check_official_sources(out_dir: Path) -> dict:
             else:
                 state = f"http_{status}"
             current["sources"][url] = {
-                "tool": tool["id"],
-                "kind": source.get("kind", "source"),
+                "tool": tool_id,
+                "kind": kind,
                 "status": state,
                 "http_status": status,
                 "final_url": final_url,
                 "sha256": digest,
                 "content_changed": bool(digest and old_digest and digest != old_digest)
             }
+
     (out_dir / "source_fingerprints.json").write_text(
-        json.dumps(current, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        json.dumps(current, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8"
     )
     return current
-
 
 def phrase_hits(text: str, phrases: list[str]) -> list[str]:
     normalized = re.sub(r"[^a-z0-9+.#]+", " ", text.lower())
