@@ -295,6 +295,7 @@ def render_report(source_state: dict, projects: list[dict], out_dir: Path) -> st
               "- **HeyGen:** 3 videos/month, max 1 minute, 720p watermark.",
               "- **Runway:** 125 one-time credits and watermark; not recurring.",
               "- **PixVerse:** free credits are advertised, but the published terms restrict commercial use to paid services.",
+              "- **Google Flow:** non-subscribers get 50 credits/day where video generation is available, but video generation can be blocked at peak times; Google says generated media is watermarked in India outside the Ultra 20x plan."
               "- **ElevenLabs Free:** 10,000 credits/month, but the pricing page lists commercial licence from Starter, not Free.",
               "- **Gling:** 1 hour/month AI-edited media, but free MP4 exports are watermarked.",
               "",
