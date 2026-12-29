@@ -14,6 +14,7 @@ A zero-cost research scout for finding usable free tools and credible open-sourc
 
 - [Latest report](reports/latest.md)
 - [Detailed free-tool catalogue](config/verified_tools.json)
+- [Manually reviewed open-source project shortlist](config/verified_projects.json)
 - [Latest GitHub project discoveries](reports/discovery.json)
 - [Scout charter](AGENT.md)
 
@@ -39,7 +40,7 @@ The report's product catalogue is reviewed against official sources. Automated p
 
 ## Limitations
 
-The project-discovery component is a deterministic research aid, not a paid LLM agent. It does not sign in to third-party services, test exports, accept terms, or spend credits. Product facts that require an account-level test are marked as such.
+The project-discovery component is a deterministic research aid, not a paid LLM agent. A separately reviewed shortlist distinguishes actual browser-based utility from projects that need installation, incompatible hardware, local models or an existing paid provider account. It does not sign in to third-party services, test exports, accept terms, or spend credits. Product facts that require an account-level test are marked as such.
 
 ## Add a candidate
 
