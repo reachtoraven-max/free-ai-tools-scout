@@ -1,0 +1,212 @@
+{
+  "checked_utc": "2026-12-29",
+  "sources": {
+    "https://www.canva.com/en_in/pricing/": {
+      "tool": "canva-free",
+      "kind": "india-pricing",
+      "status": "http_403",
+      "http_status": 403,
+      "final_url": "https://www.canva.com/en_in/pricing/",
+      "sha256": null,
+      "content_changed": false
+    },
+    "https://www.pexels.com/license/": {
+      "tool": "pexels",
+      "kind": "licence",
+      "status": "http_403",
+      "http_status": 403,
+      "final_url": "https://www.pexels.com/license/",
+      "sha256": null,
+      "content_changed": false
+    },
+    "https://pixabay.com/service/faq/": {
+      "tool": "pixabay",
+      "kind": "faq-and-licence",
+      "status": "http_403",
+      "http_status": 403,
+      "final_url": "https://pixabay.com/service/faq/",
+      "sha256": null,
+      "content_changed": false
+    },
+    "https://pixabay.com/service/license-summary/": {
+      "tool": "pixabay",
+      "kind": "licence",
+      "status": "http_403",
+      "http_status": 403,
+      "final_url": "https://pixabay.com/service/license-summary/",
+      "sha256": null,
+      "content_changed": false
+    },
+    "https://www.pexels.com/videos/": {
+      "tool": "pexels",
+      "kind": "video-library",
+      "status": "http_403",
+      "http_status": 403,
+      "final_url": "https://www.pexels.com/videos/",
+      "sha256": null,
+      "content_changed": false
+    },
+    "https://invideo.io/faq/is-invideo-editor-free-when-i-use-an-ai-editing-agent/": {
+      "tool": "invideo-manual-editor",
+      "kind": "free-editor-and-credit-boundary",
+      "status": "reachable",
+      "http_status": 200,
+      "final_url": "https://invideo.io/faq/is-invideo-editor-free-when-i-use-an-ai-editing-agent/",
+      "sha256": "4a40502eea415bc9386598a94fc94dd9477241d32c0794ea2ba4b372c4030465",
+      "content_changed": false
+    },
+    "https://support.microsoft.com/en-us/clipchamp/does-clipchamp-add-a-watermark-to-videos": {
+      "tool": "clipchamp-personal",
+      "kind": "watermark",
+      "status": "reachable",
+      "http_status": 200,
+      "final_url": "https://support.microsoft.com/en-us/clipchamp/does-clipchamp-add-a-watermark-to-videos",
+      "sha256": "66cfc22cb669d659fe204dcd9ba7a1c64788226378a00974e0d262833aeed3e1",
+      "content_changed": false
+    },
+    "https://support.microsoft.com/en-us/clipchamp/what-clipchamp-products-are-there-and-what-s-their-cost": {
+      "tool": "clipchamp-personal",
+      "kind": "free-plan",
+      "status": "reachable",
+      "http_status": 200,
+      "final_url": "https://support.microsoft.com/en-us/clipchamp/what-clipchamp-products-are-there-and-what-s-their-cost",
+      "sha256": "6b983bc2bfa5b40c350081835b697c00f172494198d5c57251d46753046213ea",
+      "content_changed": false
+    },
+    "https://www.veed.io/newsroom/veed-ai-video-editing-agent": {
+      "tool": "veed-ai",
+      "kind": "launch-announcement",
+      "status": "reachable",
+      "http_status": 200,
+      "final_url": "https://www.veed.io/newsroom/veed-ai-video-editing-agent",
+      "sha256": "78ef90f43ee476891a49e1aadcca62e95b0e4c7de7ec0ab6dad435d81a22cb99",
+      "content_changed": false
+    },
+    "https://www.veed.io/learn/how-to-edit-a-video-with-veed-ai": {
+      "tool": "veed-ai",
+      "kind": "usage-and-product-details",
+      "status": "reachable",
+      "http_status": 200,
+      "final_url": "https://www.veed.io/learn/how-to-edit-a-video-with-veed-ai",
+      "sha256": "8a0d53126d40a9b1a187c9c649d707de8a096fcfe783202b1a1ef0116f8d1933",
+      "content_changed": false
+    },
+    "https://www.gling.ai/free-video-editor": {
+      "tool": "gling",
+      "kind": "pricing",
+      "status": "reachable",
+      "http_status": 200,
+      "final_url": "https://www.gling.ai/free-video-editor",
+      "sha256": "86920c3b108eded38decff61dfd9209f9d7edac31c0c15f76c07feca3ed630ff",
+      "content_changed": false
+    },
+    "https://help.runwayml.com/hc/en-us/articles/50404627334547-Free-plan-details": {
+      "tool": "runway",
+      "kind": "free-plan-details",
+      "status": "http_403",
+      "http_status": 403,
+      "final_url": "https://help.runwayml.com/hc/en-us/articles/50404627334547-Free-plan-details",
+      "sha256": null,
+      "content_changed": false
+    },
+    "https://pixverse.ai/en/ai-info-page": {
+      "tool": "pixverse",
+      "kind": "plan-summary",
+      "status": "reachable",
+      "http_status": 200,
+      "final_url": "https://pixverse.ai/en/ai-info-page",
+      "sha256": "09583a1ec97417ca5cc122caabb9ae7770bb28e4578ad6c17b8ecbc0cdf078c5",
+      "content_changed": false
+    },
+    "https://pixverse.ai/en/terms-of-service": {
+      "tool": "pixverse",
+      "kind": "terms-commercial-use",
+      "status": "reachable",
+      "http_status": 200,
+      "final_url": "https://pixverse.ai/en/terms-of-service",
+      "sha256": "00250ccacd79455e4fc755cab35f35e11c5b82a32cfa60414215835ea20ce4c6",
+      "content_changed": false
+    },
+    "https://fliki.ai/features/text-to-video": {
+      "tool": "fliki",
+      "kind": "text-to-video",
+      "status": "reachable",
+      "http_status": 200,
+      "final_url": "https://fliki.ai/features/text-to-video",
+      "sha256": "eb838064b08511f006c3befa55fe9d472ce9784422800d9dcba0723561ef0caf",
+      "content_changed": false
+    },
+    "https://fliki.ai/pricing": {
+      "tool": "fliki",
+      "kind": "pricing",
+      "status": "reachable",
+      "http_status": 200,
+      "final_url": "https://fliki.ai/pricing",
+      "sha256": "0b1f61aef0b5af8cd8b2015d2f594714de572d2135178d4f0ce56b1627d9b21d",
+      "content_changed": false
+    },
+    "https://support.veed.io/en/articles/7056370-will-the-videos-i-created-have-a-veed-watermark-on-them": {
+      "tool": "veed-ai",
+      "kind": "generic-editor-watermark-conflict",
+      "status": "reachable",
+      "http_status": 200,
+      "final_url": "https://support.veed.io/en/articles/7056370-will-the-videos-i-created-have-a-veed-watermark-on-them",
+      "sha256": "201e9146fd3d8563d5ba5b77624d4be6e173516567df3152c98b9143afceb7d0",
+      "content_changed": false
+    },
+    "https://elevenlabs.io/pricing": {
+      "tool": "elevenlabs",
+      "kind": "pricing-and-commercial-license",
+      "status": "reachable",
+      "http_status": 200,
+      "final_url": "https://elevenlabs.io/pricing",
+      "sha256": "0c3a41120980aa006582cb1fcbcb75c8b243f1d283c4ba6fbc8aa6518b9e8c43",
+      "content_changed": false
+    },
+    "https://www.heygen.com/en-in/pricing": {
+      "tool": "heygen",
+      "kind": "india-pricing",
+      "status": "reachable",
+      "http_status": 200,
+      "final_url": "https://www.heygen.com/en-in/pricing",
+      "sha256": "b60b5e3cf20fbacbe93de93fbb56c20d5645f3c1d50d306c1b40667e5a3ac916",
+      "content_changed": false
+    },
+    "https://docs.pixverse.ai/FAQ-PixVerse-App-1533e99bf35080888cb5effee85f8289": {
+      "tool": "pixverse",
+      "kind": "app-faq",
+      "status": "reachable",
+      "http_status": 200,
+      "final_url": "https://docs.pixverse.ai/FAQ-PixVerse-App-1533e99bf35080888cb5effee85f8289",
+      "sha256": "9191f0c4f91a7d4f4f50fdde4e6a54673795e3eec32e20965e0182d28bfecf79",
+      "content_changed": false
+    },
+    "https://support.google.com/flow/answer/16353333?hl=en": {
+      "tool": "google-flow",
+      "kind": "watermark-and-current-eligibility",
+      "status": "reachable",
+      "http_status": 200,
+      "final_url": "https://support.google.com/flow/answer/16353333?hl=en",
+      "sha256": "fde19f0b14b251c18dbe308263420036f35e03598074f0008e51a2bd83b0f106",
+      "content_changed": false
+    },
+    "https://support.google.com/flow/answer/16526234?hl=en": {
+      "tool": "google-flow",
+      "kind": "daily-credits-and-peak-limits",
+      "status": "reachable",
+      "http_status": 200,
+      "final_url": "https://support.google.com/flow/answer/16526234?hl=en",
+      "sha256": "ba9615cfcc40f0959bdbad27400611ea7fa954d56f0c8ec27e8b1d1d68f88189",
+      "content_changed": false
+    },
+    "https://www.heygen.com/en-in/tool/ai-video-generator": {
+      "tool": "heygen",
+      "kind": "video-generator-limits",
+      "status": "reachable",
+      "http_status": 200,
+      "final_url": "https://www.heygen.com/en-in/tool/ai-video-generator",
+      "sha256": "f1665faf7fa135edbf91aa641dcefba867c4574fee638a397ee6f43245253cb0",
+      "content_changed": false
+    }
+  }
+}

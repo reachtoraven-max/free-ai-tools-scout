@@ -1,538 +1,125 @@
-# Free AI Tools Scout — 2026-12-29
+# Raven Free AI Tools Scout — 2026-12-29
 
-> Discovered 98 GitHub project candidates. This is discovery, not proof that a product has a usable $0 hosted plan.
+> Reviewed product catalogue: 2026-12-29. Automated source reachability checked: 2026-12-29.
+> Important: the automation detects unavailable or changed source pages; it does not automatically certify plan terms or rights.
 
-## Best-scoring project candidates
+## Executive decision
 
-| Score | Project | Category | Stars | Licence metadata | Last updated |
+There is no verified unlimited, watermark-free, commercially cleared browser AI video generator in this catalogue. The strongest $0 path is to combine free stock footage, a genuinely free manual editor, and free graphics. Treat hosted generative video offers as trials unless their plan and usage rights are proven.
+
+## Recommended $0 production stack
+
+| Stage | Recommended tool | Why it qualifies |
+|---|---|---|
+| stock video and images | [Pexels](https://www.pexels.com/videos/) | HIGH for ocean, storms, ships, landscapes, historic-looking atmosphere; select individual clips and retain source/creator notes. |
+| stock video, images and audio | [Pixabay](https://pixabay.com/) | HIGH as a supplementary stock source; check the individual content and licence details. |
+| browser video editor | [Microsoft Clipchamp (personal)](https://app.clipchamp.com/) | Strong practical final-assembly option; browser-first and 1080p is suitable for Shorts. |
+| browser video editor | [InVideo Editor (manual timeline)](https://invideo.io/) | Useful for editing existing/licensed footage without invoking its credit-consuming AI agent. |
+| design and video layout | [Canva Free](https://www.canva.com/) | Strong for typography, title cards, thumbnails and graphic elements; not a confirmed unlimited cinematic video generator. |
+
+## Product catalogue: free access and restrictions
+
+| Tool | Access class | Exact free scope / catch | Watermark / rights warning | Verdict |
+|---|---|---|---|---|
+| [Microsoft Clipchamp (personal)](https://app.clipchamp.com/) | free production tool | Free personal plan supports editing own media and free stock media, with exports up to 1080p. | No Clipchamp watermark on exports. Premium assets/features can block export until removed or plan upgraded. Use own media or free stock assets; check the licence/asset label for any selected stock item. | RECOMMENDED for final editing if the free asset library is used. |
+| [InVideo Editor (manual timeline)](https://invideo.io/) | free production tool with AI-credit boundary | Manual timeline editing and free exports are available without a watermark. AI agent analysis/editing and AI-generated media consume credits. | No watermark on manual free-editor exports according to the official FAQ. Check licences for any stock/media item included in a project; this listing only confirms the editor/export pricing statement. | RECOMMENDED for manual editing only; do not use AI-agent or generation buttons. |
+| [Canva Free](https://www.canva.com/) | free production tool with limited AI | India pricing page lists Free at ₹0/month, 5GB storage and limited AI allowance. Premium assets and some AI features require paid access. | Use only Free-labelled assets and templates; check the export preview for premium elements. Asset-specific content licences apply; do not assume every library item is included in Free. | RECOMMENDED for graphics and text treatments, not for generating the whole Short. |
+| [Pexels](https://www.pexels.com/videos/) | free media library | Photos and videos can be downloaded and used for free; attribution is not required; modification is allowed. | No platform watermark stated for downloaded stock. Restrictions include selling unaltered copies, redistributing on stock platforms, implying endorsement, and certain uses of identifiable people/brands. | RECOMMENDED B-roll source; review asset-specific rights and context. |
+| [Pixabay](https://pixabay.com/) | free media library | Official FAQ says photos, videos, music and other media are free for commercial and non-commercial use. | No platform watermark stated for downloaded assets. Depicted trademarks, privacy, publicity and other third-party rights may still apply; do not redistribute raw assets. | RECOMMENDED supplementary media source with asset-level review. |
+| [VEED AI](https://www.veed.io/ai) | free plan claim; limits and export require account test | VEED's 2026 launch announcement says VEED AI has a free plan and exports without a VEED watermark. The announcement does not quantify the free compute/message allowance. | VEED AI launch claim: no VEED watermark. Generic VEED editor support documentation says ordinary free-account exports are watermarked; these appear to describe different product paths. Verify a short sample export in VEED AI specifically. Commercial-use terms and AI-output rights were not confirmed from the cited launch announcement. | TEST ONLY; do not assume it is a sustainable free full-production solution. |
+| [Gling](https://www.gling.ai/) | free but watermarked | Official plan page states 1 hour of AI-edited media per month and unlimited video exports. | Free MP4 exports include a watermark. Commercial-use rights were not established by the reviewed pricing page. | NOT RECOMMENDED for final exports; optional rough-cut testing only. |
+| [Fliki](https://fliki.ai/) | free but severely restricted | 3 credits/month; official site equates this to 3 minutes of video. Maximum 720p. | Free exports include a Fliki watermark. Commercial rights are listed on paid plans, not the Free plan. | NOT RECOMMENDED for final monetized Shorts. |
+| [HeyGen](https://www.heygen.com/) | free but restricted | Free plan lists 3 videos/month, up to 1 minute each. | Free exports are 720p with a watermark. Commercial rights not established by the reviewed Free-plan page. | NOT RECOMMENDED for Raven final exports. |
+| [Runway](https://runwayml.com/) | one-time free allowance | Free plan includes 125 credits once; credits do not refresh monthly. | Free-plan videos carry a Runway watermark. Review current terms and model-specific commercial permissions before use. | NOT RECOMMENDED as a sustainable $0 workflow. |
+| [ElevenLabs](https://elevenlabs.io/) | free but non-commercial rights not included in displayed free tier | Free plan lists 10,000 credits/month and basic TTS, speech-to-text and sound tools. | Not applicable to audio. The pricing page lists a Commercial License under Starter, not Free. Treat Free outputs as not cleared for monetized publishing unless the current terms explicitly say otherwise. | TEST ONLY; do not publish commercial content from Free without verified rights. |
+| [PixVerse](https://pixverse.ai/) | free daily credits; commercial restriction | Official PixVerse AI information page lists 60 initial credits and 30 daily credits for its Basic free plan; exact availability can vary by account and change. | The free-plan watermark status is not sufficiently clear on the reviewed official page; verify in-app. Official Terms limit commercial use to paid PixVerse services for PixVerse-developed models. Free-plan output must be treated as non-commercial. | NO-GO for monetized Raven content unless official terms change. |
+| [Google Flow](https://labs.google/flow/) | daily free credits with region and watermark restrictions | Google's official help page states non-subscribers receive 50 Flow credits per day. Credit cost depends on model and resolution; video generation may be unavailable to non-subscribers during peak hours (roughly 14:00–17:00 UTC). Requires age verification and supported-region access. | Google states a visible watermark is automatically applied to generated images/videos for users in India, South Korea and Vietnam who are not on the Google AI Ultra 20x plan. Consult current Google Terms of Service; ownership statement does not itself confirm commercial permissions or absence of third-party rights. | TEST FOR IDEATION / SHOT TESTS ONLY; visible watermark in India disqualifies it for clean final delivery. |
+
+## Source-page health
+
+A reachable page is not proof that the listed plan is still unchanged. Any detected content change should trigger a human review before relying on the old limits.
+
+| Tool source | HTTP status | Content changed since previous automated scan? |
+|---|---:|---|
+| [Microsoft Clipchamp (personal) — free-plan](https://support.microsoft.com/en-us/clipchamp/what-clipchamp-products-are-there-and-what-s-their-cost) | 200 | No / first check |
+| [Microsoft Clipchamp (personal) — watermark](https://support.microsoft.com/en-us/clipchamp/does-clipchamp-add-a-watermark-to-videos) | 200 | No / first check |
+| [InVideo Editor (manual timeline) — free-editor-and-credit-boundary](https://invideo.io/faq/is-invideo-editor-free-when-i-use-an-ai-editing-agent/) | 200 | No / first check |
+| [Canva Free — india-pricing](https://www.canva.com/en_in/pricing/) | 403 | No / first check |
+| [Pexels — licence](https://www.pexels.com/license/) | 403 | No / first check |
+| [Pexels — video-library](https://www.pexels.com/videos/) | 403 | No / first check |
+| [Pixabay — faq-and-licence](https://pixabay.com/service/faq/) | 403 | No / first check |
+| [Pixabay — licence](https://pixabay.com/service/license-summary/) | 403 | No / first check |
+| [VEED AI — launch-announcement](https://www.veed.io/newsroom/veed-ai-video-editing-agent) | 200 | No / first check |
+| [VEED AI — usage-and-product-details](https://www.veed.io/learn/how-to-edit-a-video-with-veed-ai) | 200 | No / first check |
+| [VEED AI — generic-editor-watermark-conflict](https://support.veed.io/en/articles/7056370-will-the-videos-i-created-have-a-veed-watermark-on-them) | 200 | No / first check |
+| [Gling — pricing](https://www.gling.ai/free-video-editor) | 200 | No / first check |
+| [Fliki — pricing](https://fliki.ai/pricing) | 200 | No / first check |
+| [Fliki — text-to-video](https://fliki.ai/features/text-to-video) | 200 | No / first check |
+| [HeyGen — india-pricing](https://www.heygen.com/en-in/pricing) | 200 | No / first check |
+| [HeyGen — video-generator-limits](https://www.heygen.com/en-in/tool/ai-video-generator) | 200 | No / first check |
+| [Runway — free-plan-details](https://help.runwayml.com/hc/en-us/articles/50404627334547-Free-plan-details) | 403 | No / first check |
+| [ElevenLabs — pricing-and-commercial-license](https://elevenlabs.io/pricing) | 200 | No / first check |
+| [PixVerse — plan-summary](https://pixverse.ai/en/ai-info-page) | 200 | No / first check |
+| [PixVerse — terms-commercial-use](https://pixverse.ai/en/terms-of-service) | 200 | No / first check |
+| [PixVerse — app-faq](https://docs.pixverse.ai/FAQ-PixVerse-App-1533e99bf35080888cb5effee85f8289) | 200 | No / first check |
+| [Google Flow — non-subscriber-access-and-region](https://support.google.com/flow/answer/16353333?hl=en) | 200 | No / first check |
+| [Google Flow — daily-credits-and-peak-limits](https://support.google.com/flow/answer/16526234?hl=en) | 200 | No / first check |
+| [Google Flow — watermark-and-current-eligibility](https://support.google.com/flow/answer/16353333?hl=en) | 200 | No / first check |
+
+## GitHub open-source project discoveries
+
+**236 relevant repository candidates** passed category-specific metadata filtering. These are projects to inspect, not verified free hosted services.
+
+| Relevance | Project | Category | Stars | Licence metadata | Last update |
 |---:|---|---|---:|---|---|
-| 7 | [trycua/cua](https://github.com/trycua/cua) | text-to-video | 37358 | MIT | 2026-12-29 |
-| 7 | [vastsa/PI-Desktop](https://github.com/vastsa/PI-Desktop) | image-generation-and-editing | 8802 | LGPL-3.0 | 2026-12-29 |
-| 7 | [yungSNAT/reformed-agent](https://github.com/yungSNAT/reformed-agent) | image-generation-and-editing | 1647 | MIT | 2026-12-29 |
-| 7 | [takahirom/roborazzi](https://github.com/takahirom/roborazzi) | image-generation-and-editing | 1119 | Apache-2.0 | 2026-12-29 |
-| 7 | [Sagargupta16/awesome-mcp-servers](https://github.com/Sagargupta16/awesome-mcp-servers) | captions-and-transcription | 1085 | CC0-1.0 | 2026-12-29 |
-| 6 | [KitionAI/kition](https://github.com/KitionAI/kition) | video-editing | 983 | Apache-2.0 | 2026-12-29 |
-| 6 | [myccarl/ai-shortVideo-pipeline](https://github.com/myccarl/ai-shortVideo-pipeline) | voice-and-audio | 854 | MIT | 2026-12-29 |
-| 6 | [juancarlospaco/awesome-streaming-tools](https://github.com/juancarlospaco/awesome-streaming-tools) | captions-and-transcription | 408 | MIT | 2026-12-29 |
-| 5 | [ModelCloud/GPTQModel](https://github.com/ModelCloud/GPTQModel) | voice-and-audio | 1327 | NOASSERTION | 2026-12-29 |
-| 5 | [timoncool/speech-studio](https://github.com/timoncool/speech-studio) | captions-and-transcription | 503 | NOASSERTION | 2026-12-29 |
-| 5 | [SorcRR/MacRazer](https://github.com/SorcRR/MacRazer) | voice-and-audio | 61 | GPL-2.0 | 2026-12-29 |
-| 5 | [metiutek/editorvideo-ai](https://github.com/metiutek/editorvideo-ai) | captions-and-transcription | 51 | MIT | 2026-12-29 |
-| 5 | [Tantrh/sharbh](https://github.com/Tantrh/sharbh) | text-to-video | 29 | Apache-2.0 | 2026-12-29 |
-| 5 | [LostBeard/SpawnDev.ILGPU.ML](https://github.com/LostBeard/SpawnDev.ILGPU.ML) | voice-and-audio | 28 | MIT | 2026-12-29 |
-| 5 | [0nigiris/JustDay](https://github.com/0nigiris/JustDay) | video-editing | 3 | GPL-3.0 | 2026-12-29 |
-| 5 | [stanitski/Lumen](https://github.com/stanitski/Lumen) | voice-and-audio | 0 | MIT | 2026-12-29 |
-| 5 | [SayyedAliT/Hamava-Player](https://github.com/SayyedAliT/Hamava-Player) | captions-and-transcription | 0 | GPL-3.0 | 2026-12-29 |
-| 5 | [sbaranau/transcribe](https://github.com/sbaranau/transcribe) | captions-and-transcription | 0 | MIT | 2026-12-29 |
-| 4 | [7onez/cti-expert](https://github.com/7onez/cti-expert) | captions-and-transcription | 637 | NOASSERTION | 2026-12-29 |
-| 4 | [cssmagic/Awesome-AI](https://github.com/cssmagic/Awesome-AI) | captions-and-transcription | 333 | Not detected | 2026-12-29 |
-| 4 | [antranapp/awesome-mlx](https://github.com/antranapp/awesome-mlx) | image-generation-and-editing | 260 | Not detected | 2026-12-29 |
-| 4 | [yangfernando/DualGPU-NeuralBridge](https://github.com/yangfernando/DualGPU-NeuralBridge) | text-to-video | 3 | MIT | 2026-12-29 |
-| 4 | [Tuteliq/node](https://github.com/Tuteliq/node) | voice-and-audio | 3 | MIT | 2026-12-29 |
-| 4 | [dgtlchika/trace-leftover](https://github.com/dgtlchika/trace-leftover) | image-generation-and-editing | 2 | MIT | 2026-12-29 |
-| 4 | [gamingnews5/awesome-ai-game-dev-tools](https://github.com/gamingnews5/awesome-ai-game-dev-tools) | voice-and-audio | 1 | CC0-1.0 | 2026-12-29 |
-| 4 | [SpiralCloudOmega/DevTeam6](https://github.com/SpiralCloudOmega/DevTeam6) | voice-and-audio | 1 | MIT | 2026-12-29 |
-| 4 | [KekkoTech-Softwares/K-ernel](https://github.com/KekkoTech-Softwares/K-ernel) | video-editing | 1 | GPL-2.0 | 2026-12-29 |
-| 4 | [niveditmohan/V.E.G.A](https://github.com/niveditmohan/V.E.G.A) | research-and-automation | 1 | MIT | 2026-12-29 |
-| 4 | [mojo2012/insel-adventure](https://github.com/mojo2012/insel-adventure) | voice-and-audio | 1 | MIT | 2026-12-29 |
-| 4 | [CrispStrobe/CrispFolio](https://github.com/CrispStrobe/CrispFolio) | research-and-automation | 1 | AGPL-3.0 | 2026-12-29 |
-| 4 | [Alen1115/veranth](https://github.com/Alen1115/veranth) | research-and-automation | 1 | Apache-2.0 | 2026-12-29 |
-| 4 | [wjy2027/trunkline](https://github.com/wjy2027/trunkline) | video-editing | 0 | Apache-2.0 | 2026-12-29 |
-| 4 | [vishnu25kk-ctrl/interview-pilot](https://github.com/vishnu25kk-ctrl/interview-pilot) | text-to-video | 0 | MIT | 2026-12-29 |
-| 4 | [jyrkialakuijala/spanish-law-lean](https://github.com/jyrkialakuijala/spanish-law-lean) | text-to-video | 0 | Apache-2.0 | 2026-12-29 |
-| 4 | [monivisualpro/Corridorkey2.0-studio-GUI](https://github.com/monivisualpro/Corridorkey2.0-studio-GUI) | research-and-automation | 0 | MIT | 2026-12-29 |
-| 4 | [PavlopoulosLab/Nucleotune](https://github.com/PavlopoulosLab/Nucleotune) | text-to-video | 0 | MIT | 2026-12-29 |
-| 4 | [SubratThakur/CricLab](https://github.com/SubratThakur/CricLab) | text-to-video | 0 | Apache-2.0 | 2026-12-29 |
-| 4 | [sudoicezen/stingray](https://github.com/sudoicezen/stingray) | video-editing | 0 | GPL-2.0 | 2026-12-29 |
-| 4 | [abishekjoshi45-ui/motioncraft](https://github.com/abishekjoshi45-ui/motioncraft) | captions-and-transcription | 0 | MIT | 2026-12-29 |
-| 4 | [SolidStateNetwork/Blueprint-Director](https://github.com/SolidStateNetwork/Blueprint-Director) | video-editing | 0 | MIT | 2026-12-29 |
-
-## Interpretation
-
-- A high score indicates discoverability signals (community, maintenance, licence metadata and README), not product quality or safety.
-- GitHub licence metadata does not establish hosted service pricing, commercial-use terms for model weights, or export restrictions.
-- Browser-based free tiers, watermarks, quotas, queue access and 9:16 export require manual verification against official product/pricing pages.
-- Projects without a clear licence must not be treated as reusable open source.
-
-## Detailed candidate notes
-
-### trycua/cua
-
-Scale computer-use 2.0 with open-source drivers, cross-OS sandboxes, and benchmarks for training, evaluation, and data generation.
-
-- Category: text-to-video
-- Licence metadata: MIT
-- Updated: 2026-12-29T11:08:49Z
-- Score: 7/9 (1,000+ stars, licence metadata: MIT, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/trycua/cua
-
-### vastsa/PI-Desktop
-
-Local-first AI coding agent desktop: Electron + Rust host core + pi Agent Harness + user-installable plugins
-
-- Category: image-generation-and-editing
-- Licence metadata: LGPL-3.0
-- Updated: 2026-12-29T10:59:48Z
-- Score: 7/9 (1,000+ stars, licence metadata: LGPL-3.0, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/vastsa/PI-Desktop
-
-### yungSNAT/reformed-agent
-
-Reformed Agent: a Rust port of Hermes Agent that runs without Python or Node.js.
-
-- Category: image-generation-and-editing
-- Licence metadata: MIT
-- Updated: 2026-12-29T11:03:25Z
-- Score: 7/9 (1,000+ stars, licence metadata: MIT, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/yungSNAT/reformed-agent
-
-### takahirom/roborazzi
-
-Make JVM Android integration test visible 🤖📸
-
-- Category: image-generation-and-editing
-- Licence metadata: Apache-2.0
-- Updated: 2026-12-29T11:09:21Z
-- Score: 7/9 (1,000+ stars, licence metadata: Apache-2.0, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/takahirom/roborazzi
-
-### Sagargupta16/awesome-mcp-servers
-
-A curated list of MCP (Model Context Protocol) servers, tools, frameworks, and resources
-
-- Category: captions-and-transcription
-- Licence metadata: CC0-1.0
-- Updated: 2026-12-29T11:09:32Z
-- Score: 7/9 (1,000+ stars, licence metadata: CC0-1.0, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/Sagargupta16/awesome-mcp-servers
-
-### KitionAI/kition
-
-Kition: the open pro suite for AI. 16 professional editors in one desktop workspace, edited by you and your agent
-
-- Category: video-editing
-- Licence metadata: Apache-2.0
-- Updated: 2026-12-29T11:08:43Z
-- Score: 6/9 (100+ stars, licence metadata: Apache-2.0, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/KitionAI/kition
-
-### myccarl/ai-shortVideo-pipeline
-
-Open-source AI short-video factory: one idea in, a finished film out. Arrange characters, places and props on a canvas, reshoot shot by shot, and turn product photos into selling videos. Self-hosted.
-
-- Category: voice-and-audio
-- Licence metadata: MIT
-- Updated: 2026-12-29T11:06:36Z
-- Score: 6/9 (100+ stars, licence metadata: MIT, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/myccarl/ai-shortVideo-pipeline
-
-### juancarlospaco/awesome-streaming-tools
-
-Awesome Streaming Tools
-
-- Category: captions-and-transcription
-- Licence metadata: MIT
-- Updated: 2026-12-29T11:02:38Z
-- Score: 6/9 (100+ stars, licence metadata: MIT, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/juancarlospaco/awesome-streaming-tools
-
-### ModelCloud/GPTQModel
-
-LLM model quantization (compression) toolkit with HW acceleration support for Nvidia CUDA, AMD ROCm, Intel XPU, Tenstorrent, Huawei Ascent NPU, and Intel/AMD/Apple CPU via HF, vLLM, and SGLang.
-
-- Category: voice-and-audio
-- Licence metadata: NOASSERTION
-- Updated: 2026-12-29T11:08:56Z
-- Score: 5/9 (1,000+ stars, licence needs manual verification, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/ModelCloud/GPTQModel
-
-### timoncool/speech-studio
-
-Free offline AI voice studio for Windows — text-to-speech with cloned and built-in voices, and speech recognition with speakers. Russian done right. 100% local, one native .exe, zero Python.
-
-- Category: captions-and-transcription
-- Licence metadata: NOASSERTION
-- Updated: 2026-12-29T11:08:40Z
-- Score: 5/9 (100+ stars, licence needs manual verification, updated within 6 months, relevant AI media keywords)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/timoncool/speech-studio
-
-### SorcRR/MacRazer
-
-Native macOS menu bar app to control Razer mice (battery, DPI, RGB, button remap) over USB HID, no Synapse required. Tested on Cobra HyperSpeed and Atheris.
-
-- Category: voice-and-audio
-- Licence metadata: GPL-2.0
-- Updated: 2026-12-29T11:09:45Z
-- Score: 5/9 (20+ stars, licence metadata: GPL-2.0, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/SorcRR/MacRazer
-
-### metiutek/editorvideo-ai
-
-Tell an AI to edit your video and watch it happen. A real non-linear editor with a timeline, plus 83 tools an agent can call over MCP — works with Claude Code, Cursor and Codex. Runs locally on a deterministic ffmpeg engine.
-
-- Category: captions-and-transcription
-- Licence metadata: MIT
-- Updated: 2026-12-29T11:03:21Z
-- Score: 5/9 (20+ stars, licence metadata: MIT, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/metiutek/editorvideo-ai
-
-### Tantrh/sharbh
-
-Rust agentic development environment by Tantrh. Isolates code agents, keeps secrets outside child processes, and records tamper-evident rollback. Apache-2.0.
-
-- Category: text-to-video
-- Licence metadata: Apache-2.0
-- Updated: 2026-12-29T11:09:31Z
-- Score: 5/9 (20+ stars, licence metadata: Apache-2.0, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/Tantrh/sharbh
-
-### LostBeard/SpawnDev.ILGPU.ML
-
-Hardware-agnostic machine learning infrastructure for .NET. Implements high-performance neural network layers in C# that are transpiled to run on WebGPU, CUDA, OpenCL, WebGL, CPU, and Wasm via SpawnDev.ILGPU. Optimized for Blazor WebAssembly and native GPU execution.
-
-- Category: voice-and-audio
-- Licence metadata: MIT
-- Updated: 2026-12-29T11:09:33Z
-- Score: 5/9 (20+ stars, licence metadata: MIT, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/LostBeard/SpawnDev.ILGPU.ML
-
-### 0nigiris/JustDay
-
-Your own JARVIS for Linux: a voice-and-keyboard AI agent for KDE Plasma 6 that does things — apps, windows, music, mail, images, video. Claude or free models, speech stays on your PC · Личный Джарвис для Linux
-
-- Category: video-editing
-- Licence metadata: GPL-3.0
-- Updated: 2026-12-29T11:08:00Z
-- Score: 5/9 (licence metadata: GPL-3.0, updated within 6 months, relevant AI media keywords)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/0nigiris/JustDay
-
-### stanitski/Lumen
-
-Self-hosted multi-user AI brain for Home Assistant powered by Gemini - direct Telegram bot, per-user permissions & memory, Assist voice agent, shared audiobook library with TTS caching, spaced-repetition study tutor, household polls, and built-in per-user token/cost tracking.
-
-- Category: voice-and-audio
-- Licence metadata: MIT
-- Updated: 2026-12-29T11:08:10Z
-- Score: 5/9 (licence metadata: MIT, updated within 6 months, relevant AI media keywords)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/stanitski/Lumen
-
-### SayyedAliT/Hamava-Player
-
-Offline Persian audio player, recorder and speech transcriber for Android, Windows and the web.
-
-- Category: captions-and-transcription
-- Licence metadata: GPL-3.0
-- Updated: 2026-12-29T11:03:26Z
-- Score: 5/9 (licence metadata: GPL-3.0, updated within 6 months, relevant AI media keywords)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/SayyedAliT/Hamava-Player
-
-### sbaranau/transcribe
-
-Private local meeting transcription for macOS, Windows and Linux — live text, speakers, translation, screenshots and optional AI summaries.
-
-- Category: captions-and-transcription
-- Licence metadata: MIT
-- Updated: 2026-12-29T11:01:28Z
-- Score: 5/9 (licence metadata: MIT, updated within 6 months, relevant AI media keywords)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/sbaranau/transcribe
-
-### 7onez/cti-expert
-
-CTI Expert — Cyber Threat Intelligence & OSINT analysis skill for Claude Code / Codex. 120+ commands, 57 techniques, 79 typed MCP tools, deterministic case pipeline + ICD-203 reports. No API keys required for core.
-
-- Category: captions-and-transcription
-- Licence metadata: NOASSERTION
-- Updated: 2026-12-29T11:03:29Z
-- Score: 4/9 (100+ stars, licence needs manual verification, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/7onez/cti-expert
-
-### cssmagic/Awesome-AI
-
-A curated list of AI models, tools, and learning resources for coding, creative work, and more. | 收集分享 AI 大型语言模型 (LLM)、AI 编程、AI 绘画等领域的常用资料，探索人工智能的应用与开发。
-
-- Category: captions-and-transcription
-- Licence metadata: Not detected
-- Updated: 2026-12-29T11:02:21Z
-- Score: 4/9 (100+ stars, licence needs manual verification, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/cssmagic/Awesome-AI
-
-### antranapp/awesome-mlx
-
-No description supplied.
-
-- Category: image-generation-and-editing
-- Licence metadata: Not detected
-- Updated: 2026-12-29T10:58:01Z
-- Score: 4/9 (100+ stars, licence needs manual verification, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/antranapp/awesome-mlx
-
-### yangfernando/DualGPU-NeuralBridge
-
-Windows D3D12 & Vulkan cross-process dual-GPU bridge offloading NVIDIA DLSS 5 Neural Rendering and 2x/3x/4x Multi-Frame Generation to a secondary RTX GPU using native 3D Depth & Motion Vectors.
-
-- Category: text-to-video
-- Licence metadata: MIT
-- Updated: 2026-12-29T11:09:15Z
-- Score: 4/9 (licence metadata: MIT, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/yangfernando/DualGPU-NeuralBridge
-
-### Tuteliq/node
-
-Official Node.js and TypeScript SDK for Tuteliq, child-safety AI: detect grooming, bullying, self-harm, fraud and unsafe content, and verify age and identity.
-
-- Category: voice-and-audio
-- Licence metadata: MIT
-- Updated: 2026-12-29T11:09:50Z
-- Score: 4/9 (licence metadata: MIT, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/Tuteliq/node
-
-### dgtlchika/trace-leftover
-
-Read-only scanner that finds secret-like leftovers in AI agent session records (Codex CLI / Claude Code). Masked output, offline.
-
-- Category: image-generation-and-editing
-- Licence metadata: MIT
-- Updated: 2026-12-29T11:07:11Z
-- Score: 4/9 (licence metadata: MIT, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/dgtlchika/trace-leftover
-
-### gamingnews5/awesome-ai-game-dev-tools
-
-Open-source AI tools for making games, and for decompiling, remixing and mashing up games you own. 100+ stars, active in the last year, refreshed daily.
-
-- Category: voice-and-audio
-- Licence metadata: CC0-1.0
-- Updated: 2026-12-29T11:09:04Z
-- Score: 4/9 (licence metadata: CC0-1.0, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/gamingnews5/awesome-ai-game-dev-tools
-
-### SpiralCloudOmega/DevTeam6
-
-AI Dev Studio
-
-- Category: voice-and-audio
-- Licence metadata: MIT
-- Updated: 2026-12-29T11:08:14Z
-- Score: 4/9 (licence metadata: MIT, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/SpiralCloudOmega/DevTeam6
-
-### KekkoTech-Softwares/K-ernel
-
-Open source 64-bit kernel for x86-64 and ARMv8, written from scratch in Rust, aiming to be secure and fast on PCs and servers. A personal project I build in my free time: basically my own work, with help from Claude Code on some difficult parts and on the roadmap. The use of AI is allowed.
-
-- Category: video-editing
-- Licence metadata: GPL-2.0
-- Updated: 2026-12-29T11:08:45Z
-- Score: 4/9 (licence metadata: GPL-2.0, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/KekkoTech-Softwares/K-ernel
-
-### niveditmohan/V.E.G.A
-
-A voice-controlled, personal AI assistant.
-
-- Category: research-and-automation
-- Licence metadata: MIT
-- Updated: 2026-12-29T11:09:20Z
-- Score: 4/9 (licence metadata: MIT, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/niveditmohan/V.E.G.A
-
-### mojo2012/insel-adventure
-
-No description supplied.
-
-- Category: voice-and-audio
-- Licence metadata: MIT
-- Updated: 2026-12-29T11:06:03Z
-- Score: 4/9 (licence metadata: MIT, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/mojo2012/insel-adventure
-
-### CrispStrobe/CrispFolio
-
-Toolkit for classical ancient, medieval, biblical, quranic texts: read, search, compare, analyse and translate in pure Dart/Flutter, CLI, and MCP.
-
-- Category: research-and-automation
-- Licence metadata: AGPL-3.0
-- Updated: 2026-12-29T11:09:27Z
-- Score: 4/9 (licence metadata: AGPL-3.0, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/CrispStrobe/CrispFolio
-
-### Alen1115/veranth
-
-Open account-trust infrastructure for Discord communities: cluster raid and fake-account waves into one review unit with plain-language reasons. Recommend-only, humans decide. Authorized AI agents get accountable passes.
-
-- Category: research-and-automation
-- Licence metadata: Apache-2.0
-- Updated: 2026-12-29T11:10:01Z
-- Score: 4/9 (licence metadata: Apache-2.0, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/Alen1115/veranth
-
-### wjy2027/trunkline
-
-Trunkline is an easy‑to‑use, secure‑reliable intelligent routing model gateway. Unifies self‑hosted & cloud LLMs with auto failover, traffic splitting, usage stats, data masking & audit logs. OpenAI‑compatible enterprise AI gateway. Switch backend models without code changes.
-
-- Category: video-editing
-- Licence metadata: Apache-2.0
-- Updated: 2026-12-29T11:08:47Z
-- Score: 4/9 (licence metadata: Apache-2.0, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/wjy2027/trunkline
-
-### vishnu25kk-ctrl/interview-pilot
-
-Upload your resume. Get interviewed for the job you want. AI voice mock-interview coach, built with OpenAI Codex.
-
-- Category: text-to-video
-- Licence metadata: MIT
-- Updated: 2026-12-29T11:08:46Z
-- Score: 4/9 (licence metadata: MIT, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/vishnu25kk-ctrl/interview-pilot
-
-### jyrkialakuijala/spanish-law-lean
-
-No description supplied.
-
-- Category: text-to-video
-- Licence metadata: Apache-2.0
-- Updated: 2026-12-29T11:08:15Z
-- Score: 4/9 (licence metadata: Apache-2.0, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/jyrkialakuijala/spanish-law-lean
-
-### monivisualpro/Corridorkey2.0-studio-GUI
-
-No description supplied.
-
-- Category: research-and-automation
-- Licence metadata: MIT
-- Updated: 2026-12-29T11:09:32Z
-- Score: 4/9 (licence metadata: MIT, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/monivisualpro/Corridorkey2.0-studio-GUI
-
-### PavlopoulosLab/Nucleotune
-
-No description supplied.
-
-- Category: text-to-video
-- Licence metadata: MIT
-- Updated: 2026-12-29T11:09:15Z
-- Score: 4/9 (licence metadata: MIT, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/PavlopoulosLab/Nucleotune
-
-### SubratThakur/CricLab
-
-No description supplied.
-
-- Category: text-to-video
-- Licence metadata: Apache-2.0
-- Updated: 2026-12-29T11:09:01Z
-- Score: 4/9 (licence metadata: Apache-2.0, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/SubratThakur/CricLab
-
-### sudoicezen/stingray
-
-Stingray: a Kodi-style fork of the Jellyfin Roku app (themes, layouts, Multiview, Immich photos)
-
-- Category: video-editing
-- Licence metadata: GPL-2.0
-- Updated: 2026-12-29T11:09:34Z
-- Score: 4/9 (licence metadata: GPL-2.0, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/sudoicezen/stingray
-
-### abishekjoshi45-ui/motioncraft
-
-Open-source motion graphics, video editing, animated captions and tutorial production skills for Claude Code and Codex.
-
-- Category: captions-and-transcription
-- Licence metadata: MIT
-- Updated: 2026-12-29T11:07:04Z
-- Score: 4/9 (licence metadata: MIT, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/abishekjoshi45-ui/motioncraft
-
-### SolidStateNetwork/Blueprint-Director
-
-Blueprint: Director - Cross-platform multi-agent AI video directing, continuity QA, FFmpeg mastering, and Series Vault template (OpenCode, Antigravity, Claude Code, Cursor, Codex & Copilot).
-
-- Category: video-editing
-- Licence metadata: MIT
-- Updated: 2026-12-29T11:05:46Z
-- Score: 4/9 (licence metadata: MIT, updated within 6 months)
-- Local/browser requirements: inspect the official README; not inferred.
-- Hosted free tier, watermarks, export and commercial rights: not verified.
-- Repository: https://github.com/SolidStateNetwork/Blueprint-Director
-
+| 5/5 | [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) | voice-and-audio | 137530 | AGPL-3.0 | 2026-12-29 |
+| 5/5 | [modelscope/FunClip](https://github.com/modelscope/FunClip) | captions-and-transcription | 6746 | MIT | 2026-12-29 |
+| 5/5 | [ffroliva/gflow-cli](https://github.com/ffroliva/gflow-cli) | text-to-video | 2681 | MIT | 2026-12-29 |
+| 5/5 | [mrbizarro/Phosphene](https://github.com/mrbizarro/Phosphene) | text-to-video | 824 | MIT | 2026-12-29 |
+| 5/5 | [AbrahamPaulJ/nightmare-mobile](https://github.com/AbrahamPaulJ/nightmare-mobile) | image-generation-and-editing | 571 | NOASSERTION | 2026-12-29 |
+| 5/5 | [phil-haderer/pxc](https://github.com/phil-haderer/pxc) | image-generation-and-editing | 333 | Apache-2.0 | 2026-12-29 |
+| 5/5 | [GeiserX/whisper-subs](https://github.com/GeiserX/whisper-subs) | captions-and-transcription | 140 | GPL-3.0 | 2026-12-28 |
+| 5/5 | [KittenML/multimodal.cpp](https://github.com/KittenML/multimodal.cpp) | captions-and-transcription | 60 | Apache-2.0 | 2026-12-29 |
+| 5/5 | [OpenVFXStudio/Open-VFX-Studio](https://github.com/OpenVFXStudio/Open-VFX-Studio) | text-to-video | 44 | AGPL-3.0 | 2026-12-29 |
+| 5/5 | [imagine-art/OpenHiggsfield](https://github.com/imagine-art/OpenHiggsfield) | text-to-video | 22 | Apache-2.0 | 2026-12-29 |
+| 5/5 | [sandpies/ComfyUI-Hand-Tie-Clips](https://github.com/sandpies/ComfyUI-Hand-Tie-Clips) | text-to-video | 19 | MIT | 2026-12-29 |
+| 5/5 | [Karnemorkon/holos-tts-core](https://github.com/Karnemorkon/holos-tts-core) | voice-and-audio | 12 | MIT | 2026-12-29 |
+| 5/5 | [d3Ita/prisme](https://github.com/d3Ita/prisme) | image-generation-and-editing | 11 | MIT | 2026-12-29 |
+| 5/5 | [sebastienrousseau/audioanalyser.github.io](https://github.com/sebastienrousseau/audioanalyser.github.io) | captions-and-transcription | 6 | Apache-2.0 | 2026-12-29 |
+| 5/5 | [ffroliva/musectl](https://github.com/ffroliva/musectl) | text-to-video | 5 | MIT | 2026-12-29 |
+| 5/5 | [e2ne0/TeleComfy](https://github.com/e2ne0/TeleComfy) | image-generation-and-editing | 3 | MIT | 2026-12-29 |
+| 5/5 | [Herbertmt978/Subgen-English-Plex](https://github.com/Herbertmt978/Subgen-English-Plex) | captions-and-transcription | 3 | MIT | 2026-12-28 |
+| 5/5 | [zebracatai/zebracat-cli](https://github.com/zebracatai/zebracat-cli) | text-to-video | 1 | MIT | 2026-12-29 |
+| 5/5 | [felipesistemas2026moc/crossing-mcp](https://github.com/felipesistemas2026moc/crossing-mcp) | text-to-video | 0 | GPL-3.0 | 2026-12-29 |
+| 5/5 | [zebracatai/skills](https://github.com/zebracatai/skills) | text-to-video | 0 | MIT | 2026-12-29 |
+| 5/5 | [zebracatai/video-action](https://github.com/zebracatai/video-action) | text-to-video | 0 | MIT | 2026-12-29 |
+| 5/5 | [tengbot/grokvideo-browser-workflow-guide](https://github.com/tengbot/grokvideo-browser-workflow-guide) | text-to-video | 0 | MIT | 2026-12-29 |
+| 5/5 | [flatkey-ai/flatkey-mcp](https://github.com/flatkey-ai/flatkey-mcp) | text-to-video | 0 | MIT | 2026-12-29 |
+| 5/5 | [HenryAILabHQ/n8n-mandarin-article-to-audio](https://github.com/HenryAILabHQ/n8n-mandarin-article-to-audio) | voice-and-audio | 0 | MIT | 2026-12-29 |
+| 5/5 | [IFAKA/tiny-spanish-tts](https://github.com/IFAKA/tiny-spanish-tts) | voice-and-audio | 0 | MIT | 2026-12-29 |
+
+### Project discovery rules
+
+- Only repository names, descriptions and topics are matched; broad full-README searches are avoided because they create unrelated hits.
+- Relevance is ranked separately from stars, maintenance and licence metadata.
+- A detected SPDX licence does not automatically cover model weights, datasets, dependencies or third-party assets.
+- No repository is called a usable browser tool unless its separate product and free plan have been checked.
+
+## Important no-go / limited options
+
+- **Fliki:** 3 minutes/month at 720p with watermark; commercial rights are on paid plans.
+- **HeyGen:** 3 videos/month, max 1 minute, 720p watermark.
+- **Runway:** 125 one-time credits and watermark; not recurring.
+- **PixVerse:** free credits are advertised, but the published terms restrict commercial use to paid services.
+- **Google Flow:** non-subscribers get 50 credits/day where video generation is available, but video generation can be blocked at peak times; Google says generated media is watermarked in India outside the Ultra 20x plan.- **ElevenLabs Free:** 10,000 credits/month, but the pricing page lists commercial licence from Starter, not Free.
+- **Gling:** 1 hour/month AI-edited media, but free MP4 exports are watermarked.
+
+## Operating policy
+
+- No paid credits, paid trials, subscriptions, model APIs or third-party billing.
+- No generated output should be published until commercial rights and export conditions are verified.
+- Verify a short sample export before committing a full edit to any tool whose watermark or quota rules are ambiguous.
+
+## Review date
+
+Manual product fact review: 2026-12-29. Automated run: 2026-12-29 UTC.
