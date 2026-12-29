@@ -278,6 +278,34 @@
           "url": "https://docs.pixverse.ai/FAQ-PixVerse-App-1533e99bf35080888cb5effee85f8289"
         }
       ]
+    },
+    {
+      "id": "google-flow",
+      "name": "Google Flow",
+      "category": "AI filmmaking and video generation",
+      "url": "https://labs.google/flow/",
+      "access_class": "daily free credits with region and watermark restrictions",
+      "free_scope": "Google's official help page states non-subscribers receive 50 Flow credits per day. Credit cost depends on model and resolution; video generation may be unavailable to non-subscribers during peak hours (roughly 14:00–17:00 UTC). Requires age verification and supported-region access.",
+      "watermark": "Google states a visible watermark is automatically applied to generated images/videos for users in India, South Korea and Vietnam who are not on the Google AI Ultra 20x plan.",
+      "ai_generation": "Basic video generation and editing are available without subscription where generation is enabled; different models have different credit costs.",
+      "browser": "Yes, via Chromium browser.",
+      "rights": "Consult current Google Terms of Service; ownership statement does not itself confirm commercial permissions or absence of third-party rights.",
+      "fit": "Best browser-based AI filmmaking test candidate found so far, but the India watermark means it is not approved as a clean final-shot source for Raven uploads.",
+      "verdict": "TEST FOR IDEATION / SHOT TESTS ONLY; visible watermark in India disqualifies it for clean final delivery.",
+      "sources": [
+        {
+          "kind": "non-subscriber-access-and-region",
+          "url": "https://support.google.com/flow/answer/16353333?hl=en"
+        },
+        {
+          "kind": "daily-credits-and-peak-limits",
+          "url": "https://support.google.com/flow/answer/16526234?hl=en"
+        },
+        {
+          "kind": "watermark-and-current-eligibility",
+          "url": "https://support.google.com/flow/answer/16353333?hl=en"
+        }
+      ]
     }
   ]
 }
