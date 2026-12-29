@@ -273,7 +273,10 @@ def render_report(source_state: dict, projects: list[dict], out_dir: Path) -> st
     for tool in CATALOG["tools"]:
         for src in tool.get("sources", []):
             entry = sources.get(src["url"], {})
-            lines.append(f"| [{tool['name']} — {src.get('kind','source')}]({src['url']}) | {("403 (automated access blocked)" if entry.get("http_status") == 403 else (entry.get("http_status") or entry.get("status","unknown")))} | {'Yes' if entry.get('content_changed') else 'No / first check'} |")
+            http_status = entry.get("http_status")
+            http_label = "403 (automated access blocked)" if http_status == 403 else (http_status or entry.get("status", "unknown"))
+            changed_label = "Yes" if entry.get("content_changed") else "No / first check"
+            lines.append(f"| [{tool['name']} — {src.get('kind','source')}]({src['url']}) | {http_label} | {changed_label} |")
 
     lines += ["", "## Reviewed open-source project shortlist", "",
               "These projects were manually inspected beyond their search snippets. The verdict below accounts for your browser-first Windows workflow; source-code licences do not automatically license bundled models or generated media.",
