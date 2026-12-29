@@ -113,7 +113,7 @@ def check_official_sources(out_dir: Path) -> dict:
             }
 
     (out_dir / "source_fingerprints.json").write_text(
-        json.dumps(current, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8"
+        json.dumps(current, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     return current
 
