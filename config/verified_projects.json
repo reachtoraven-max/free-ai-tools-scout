@@ -1,0 +1,97 @@
+{
+  "reviewed_on": "2026-12-29",
+  "browser_recommendation": {
+    "name": "OpenHiggsfield",
+    "browser_url": "https://imagine-art.github.io/OpenHiggsfield/",
+    "reason": "Open-source Apache-2.0 browser studio. It can open a sample timeline, edit footage, create animated titles/vertical reframes and export a movie without sign-in. Browser tools have no per-request service fee. This is the strongest no-install editing candidate reviewed."
+  },
+  "projects": [
+    {
+      "id": "openhiggsfield",
+      "name": "OpenHiggsfield",
+      "repo_url": "https://github.com/imagine-art/OpenHiggsfield",
+      "browser_url": "https://imagine-art.github.io/OpenHiggsfield/",
+      "licence": "Apache-2.0 for studio code; bundled/connected model weights and third-party assets have separate licences.",
+      "platform": "Browser Studio works in a modern browser; browser editor runs without sign-in. Windows launcher also exists, but is not needed for basic browser editing.",
+      "capability": "Cut/edit video, timeline effects, moving-photo effects, vertical reframing, animated titles, browser Kokoro voiceover and MP4 export. Full AI video generation is not a hosted browser feature.",
+      "cost_and_limits": "Browser editing tools have no per-request service fee. For larger image/video generation, the docs require a local model via ComfyUI or a provider key that charges the user.",
+      "setup": "No install for browser sample editing. The video-generation path is not suitable for this user's no-install rule.",
+      "evidence": [
+        "https://github.com/imagine-art/OpenHiggsfield/blob/main/README.md",
+        "https://github.com/imagine-art/OpenHiggsfield/blob/main/docs/getting-started.md",
+        "https://github.com/imagine-art/OpenHiggsfield/blob/main/docs/local-model.md",
+        "https://github.com/imagine-art/OpenHiggsfield/blob/main/LICENSE"
+      ],
+      "verdict": "BEST BROWSER-FIRST EDITOR CANDIDATE",
+      "fit": "Use it for free cutting, motion effects, vertical framing and typography experiments. Do not mistake it for a free hosted text-to-video generator."
+    },
+    {
+      "id": "open-vfx-studio",
+      "name": "Open VFX Studio",
+      "repo_url": "https://github.com/OpenVFXStudio/Open-VFX-Studio",
+      "browser_url": null,
+      "licence": "AGPL-3.0 for the application; model weights and third-party assets have their own licences.",
+      "platform": "Windows 10/11 desktop application; public beta. Requires download/install.",
+      "capability": "Timeline editor, titles, 9:16 exports, captions, audio mixing and VFX; local AI models can be connected.",
+      "cost_and_limits": "Project README describes no credits, no price per clip and no watermark. Editing can run without a GPU; AI/model features need local compute.",
+      "setup": "Desktop install required; not browser-only.",
+      "evidence": [
+        "https://github.com/OpenVFXStudio/Open-VFX-Studio",
+        "https://github.com/OpenVFXStudio/Open-VFX-Studio/blob/main/LICENSE"
+      ],
+      "verdict": "STRONG DESKTOP BACKUP, NOT A CURRENT FIT",
+      "fit": "Potentially powerful if the browser-only constraint changes. Do not install it automatically."
+    },
+    {
+      "id": "funclip",
+      "name": "FunClip",
+      "repo_url": "https://github.com/modelscope/FunClip",
+      "browser_url": "https://huggingface.co/spaces/FunAudioLLM/FunClip",
+      "licence": "MIT for repository code; model/dataset dependencies should be checked separately.",
+      "platform": "Local deployment is primary; a public Hugging Face Space demonstrates a 9-second Mandarin sample without local installation.",
+      "capability": "Speech recognition, transcript selection and automatic video clipping; not full timeline editing or video generation.",
+      "cost_and_limits": "Public demo availability and queue limits are not guaranteed. Demo is extremely short and Mandarin-focused.",
+      "setup": "Demo can be tested in browser; useful English workflow not established from reviewed source.",
+      "evidence": [
+        "https://github.com/modelscope/FunClip",
+        "https://github.com/modelscope/FunClip/blob/main/LICENSE",
+        "https://huggingface.co/spaces/FunAudioLLM/FunClip"
+      ],
+      "verdict": "EXPERIMENTAL ONLY",
+      "fit": "Not a production recommendation for English-language mystery Shorts; retain as a possible clip-segmentation experiment."
+    },
+    {
+      "id": "phosphene",
+      "name": "Phosphene",
+      "repo_url": "https://github.com/mrbizarro/Phosphene",
+      "browser_url": "https://phosphene.video/",
+      "licence": "MIT for the app; individual integrated models have their own licences.",
+      "platform": "Local app for Apple Silicon Mac M1-M5; README specifies at least 16GB unified memory. Not Windows.",
+      "capability": "Local text/image-to-video with sound, voice, images and a video timeline.",
+      "cost_and_limits": "README claims no credits, watermark or per-render charge, but requires local Mac hardware.",
+      "setup": "Download/install a Mac app; hardware-specific.",
+      "evidence": [
+        "https://github.com/mrbizarro/Phosphene",
+        "https://phosphene.video/mac-requirements/"
+      ],
+      "verdict": "NOT COMPATIBLE",
+      "fit": "Excluded because the user uses Windows 11."
+    },
+    {
+      "id": "gflow-cli",
+      "name": "gflow-cli",
+      "repo_url": "https://github.com/ffroliva/gflow-cli",
+      "browser_url": null,
+      "licence": "MIT for the CLI wrapper; Google Flow service/model rights remain governed by Google.",
+      "platform": "Windows/macOS/Linux CLI/MCP; setup requires command-line tools.",
+      "capability": "Automates Google Flow models and uses the user's existing Flow account credits.",
+      "cost_and_limits": "Does not provide free generation or credits itself; consumes credits in the user's Google Flow account.",
+      "setup": "Command-line installation and client configuration required.",
+      "evidence": [
+        "https://github.com/ffroliva/gflow-cli"
+      ],
+      "verdict": "DO NOT USE FOR THIS WORKFLOW",
+      "fit": "Not a free alternative; it adds command-line friction and does not remove Flow's India watermark or credit constraints."
+    }
+  ]
+}
