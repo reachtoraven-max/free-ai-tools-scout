@@ -2,68 +2,52 @@
   "categories": [
     {
       "name": "text-to-video",
-      "queries": [
-        "open source text to video generation",
-        "video generation model inference",
-        "image to video open weights"
-      ],
+      "queries": ["text-to-video", "text to video", "image-to-video", "video generation"],
+      "keywords": ["text-to-video", "text to video", "text2video", "image-to-video", "image to video", "video generation", "video generator", "video diffusion", "video synthesis", "wan video", "hunyuanvideo", "ltx video", "cogvideo", "mochi video"],
       "priority": 1
     },
     {
       "name": "video-editing",
-      "queries": [
-        "open source video editor AI",
-        "AI video editing subtitles captions open source",
-        "browser based video editor free"
-      ],
+      "queries": ["AI video editor", "open source video editor", "video editing automation"],
+      "keywords": ["video editor", "video editing", "edit videos", "video-editing", "video timeline", "video cutter", "video transcoding"],
       "priority": 1
     },
     {
       "name": "image-generation-and-editing",
-      "queries": [
-        "open source image generation model",
-        "AI image editing open source",
-        "image generation webui"
-      ],
+      "queries": ["AI image generation", "text-to-image", "image editing AI"],
+      "keywords": ["image generation", "image generator", "text-to-image", "text to image", "stable diffusion", "flux model", "image editing", "image-to-image"],
       "priority": 2
     },
     {
       "name": "voice-and-audio",
-      "queries": [
-        "open source text to speech voice cloning",
-        "open source sound effects generation",
-        "open source music generation AI"
-      ],
+      "queries": ["text-to-speech", "AI voice generation", "AI music generation"],
+      "keywords": ["text-to-speech", "text to speech", "tts", "voice synthesis", "speech synthesis", "voice cloning", "music generation", "audio generation", "sound effects generation"],
       "priority": 2
     },
     {
       "name": "captions-and-transcription",
-      "queries": [
-        "open source speech transcription subtitles",
-        "AI subtitle generator open source"
-      ],
+      "queries": ["speech transcription", "subtitle generation", "AI captions"],
+      "keywords": ["speech transcription", "transcription", "subtitle", "subtitles", "captions", "speech-to-text", "speech to text", "whisper"],
       "priority": 2
     },
     {
       "name": "research-and-automation",
-      "queries": [
-        "open source AI research assistant",
-        "open source AI workflow automation"
-      ],
+      "queries": ["open source AI research assistant", "AI workflow automation"],
+      "keywords": ["research assistant", "web research", "workflow automation", "agent workflow", "browser automation"],
       "priority": 3
     }
   ],
-  "replacements": [
-    "Runway",
-    "Higgsfield",
-    "InVideo",
-    "Descript"
-  ],
+  "search_results_per_query": 15,
+  "max_reported_candidates": 25,
+  "replacements": ["Runway", "Higgsfield", "InVideo", "Descript"],
   "creator_constraints": {
     "browser_first": true,
     "windows_11": true,
+    "chrome": true,
     "avoid_local_install_by_default": true,
     "budget": 0,
-    "youtube_shorts_vertical_9_16": true
+    "youtube_shorts_vertical_9_16": true,
+    "monetized_youtube_rights_required": true,
+    "no_watermark_preferred": true
   }
 }
