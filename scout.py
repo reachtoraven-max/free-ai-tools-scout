@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Discover open-source AI-tool projects using only GitHub's public API."""
+"""Zero-cost scout: check curated official sources and discover relevant GitHub projects.
 
+This is deterministic automation, not an LLM agent. It does not spend credits,
+log in to vendor sites, or execute code found in repositories.
+"""
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -16,190 +20,299 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CONFIG = json.loads((ROOT / "config" / "searches.json").read_text(encoding="utf-8"))
+CATALOG = json.loads((ROOT / "config" / "verified_tools.json").read_text(encoding="utf-8"))
 API = "https://api.github.com"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 HEADERS = {
     "Accept": "application/vnd.github+json",
     "X-GitHub-Api-Version": "2022-11-28",
-    "User-Agent": "free-ai-tools-scout/1.0"
+    "User-Agent": "raven-free-ai-tools-scout/2.0"
 }
 if TOKEN:
     HEADERS["Authorization"] = f"Bearer {TOKEN}"
 
 
-def api_get(url: str) -> dict:
-    request = urllib.request.Request(url, headers=HEADERS)
+def utc_now() -> dt.datetime:
+    return dt.datetime.now(dt.timezone.utc)
+
+
+def read_json(path: Path, default):
     try:
-        with urllib.request.urlopen(request, timeout=25) as response:
-            return json.loads(response.read().decode("utf-8"))
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return default
+
+
+def request_bytes(url: str, timeout: int = 20, limit: int = 250_000):
+    headers = {"User-Agent": HEADERS["User-Agent"], "Accept": "application/json"}
+    if url.startswith(API):
+        headers.update(HEADERS)
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as response:
+            data = response.read(limit)
+            return response.status, data, response.geturl()
     except urllib.error.HTTPError as exc:
-        body = exc.read(500).decode("utf-8", errors="replace")
-        print(f"GitHub API error {exc.code}: {body}", file=sys.stderr)
+        return exc.code, b"", url
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        return None, str(exc).encode("utf-8", errors="replace"), url
+
+
+def api_json(url: str) -> dict:
+    status, body, _ = request_bytes(url, timeout=20, limit=1_500_000)
+    if status != 200:
+        print(f"GitHub API returned {status} for {url}", file=sys.stderr)
         return {}
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-        print(f"Request failed: {exc}", file=sys.stderr)
+    try:
+        return json.loads(body.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
         return {}
 
 
-def clean(value: str | None, limit: int = 350) -> str:
-    if not value:
-        return ""
-    return re.sub(r"\s+", " ", str(value)).strip()[:limit]
+def check_official_sources(out_dir: Path) -> dict:
+    previous = read_json(out_dir / "source_fingerprints.json", {})
+    current = {
+        "checked_utc": utc_now().date().isoformat(),
+        "sources": {}
+    }
+    for tool in CATALOG["tools"]:
+        for source in tool.get("sources", []):
+            url = source["url"]
+            status, body, final_url = request_bytes(url)
+            digest = hashlib.sha256(body).hexdigest() if body else None
+            old_digest = previous.get("sources", {}).get(url, {}).get("sha256")
+            if status == 200 and body:
+                state = "reachable"
+            elif status is None:
+                state = "unavailable"
+            else:
+                state = f"http_{status}"
+            current["sources"][url] = {
+                "tool": tool["id"],
+                "kind": source.get("kind", "source"),
+                "status": state,
+                "http_status": status,
+                "final_url": final_url,
+                "sha256": digest,
+                "content_changed": bool(digest and old_digest and digest != old_digest)
+            }
+    (out_dir / "source_fingerprints.json").write_text(
+        json.dumps(current, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    return current
 
 
-def search_repositories(query: str) -> list[dict]:
+def phrase_hits(text: str, phrases: list[str]) -> list[str]:
+    normalized = re.sub(r"[^a-z0-9+.#]+", " ", text.lower())
+    hits = []
+    for phrase in phrases:
+        target = re.sub(r"[^a-z0-9+.#]+", " ", phrase.lower()).strip()
+        if target and target in normalized:
+            hits.append(phrase)
+    return hits
+
+
+def search_query(term: str) -> list[dict]:
+    # Restrict to repository metadata rather than searching every README for broad terms.
+    q = f'"{term}" in:name,description,topics archived:false fork:false'
     params = urllib.parse.urlencode({
-        "q": query + " archived:false",
+        "q": q,
         "sort": "updated",
         "order": "desc",
-        "per_page": 10
+        "per_page": CONFIG.get("search_results_per_query", 15)
     })
-    data = api_get(f"{API}/search/repositories?{params}")
+    data = api_json(f"{API}/search/repositories?{params}")
     return data.get("items", [])
 
 
-def score(repo: dict) -> tuple[int, list[str]]:
-    points = 0
-    reasons = []
+def score_repo(repo: dict, matched: list[str]) -> dict:
     stars = int(repo.get("stargazers_count") or 0)
     pushed = repo.get("pushed_at") or ""
-    licence = (repo.get("license") or {}).get("spdx_id")
-    topics = " ".join(repo.get("topics") or []).lower()
-    description = (repo.get("description") or "").lower()
-
-    if stars >= 1000:
-        points += 3
-        reasons.append("1,000+ stars")
-    elif stars >= 100:
-        points += 2
-        reasons.append("100+ stars")
-    elif stars >= 20:
-        points += 1
-        reasons.append("20+ stars")
-
-    if licence and licence not in {"NOASSERTION", "OTHER"}:
-        points += 2
-        reasons.append(f"licence metadata: {licence}")
-    else:
-        reasons.append("licence needs manual verification")
-
+    lic = (repo.get("license") or {}).get("spdx_id") or "Not detected"
+    now = utc_now()
+    age_days = None
     if pushed:
         try:
-            age = (dt.datetime.now(dt.timezone.utc) -
-                   dt.datetime.fromisoformat(pushed.replace("Z", "+00:00"))).days
-            if age <= 180:
-                points += 2
-                reasons.append("updated within 6 months")
-            elif age <= 365:
-                points += 1
-                reasons.append("updated within 12 months")
+            age_days = (now - dt.datetime.fromisoformat(pushed.replace("Z", "+00:00"))).days
         except ValueError:
             pass
 
-    if any(term in topics + " " + description for term in
-           ("text-to-video", "image-to-video", "video generation", "tts",
-            "text-to-speech", "subtitle", "transcription", "image generation")):
-        points += 1
-        reasons.append("relevant AI media keywords")
+    popularity = 0
+    if stars >= 5000:
+        popularity = 3
+    elif stars >= 500:
+        popularity = 2
+    elif stars >= 50:
+        popularity = 1
 
-    if repo.get("has_readme"):
-        points += 1
-        reasons.append("README present")
+    maintenance = 0
+    if age_days is not None:
+        if age_days <= 180:
+            maintenance = 2
+        elif age_days <= 365:
+            maintenance = 1
 
-    return points, reasons
+    licence_score = 1 if lic not in {"Not detected", "NOASSERTION", "OTHER"} else 0
+    relevance = min(5, len(matched) + (1 if repo.get("topics") else 0))
+    return {
+        "relevance": relevance,
+        "popularity_signal": popularity,
+        "maintenance_signal": maintenance,
+        "licence_signal": licence_score,
+        "score": relevance + popularity + maintenance + licence_score,
+        "stars": stars,
+        "days_since_update": age_days,
+        "licence": lic
+    }
+
+
+def discover_projects() -> list[dict]:
+    found = {}
+    for category in CONFIG["categories"]:
+        for query in category["queries"]:
+            for repo in search_query(query):
+                name = repo.get("full_name")
+                if not name or repo.get("archived") or repo.get("fork"):
+                    continue
+                metadata = " ".join([
+                    name,
+                    repo.get("description") or "",
+                    " ".join(repo.get("topics") or [])
+                ])
+                matched = phrase_hits(metadata, category["keywords"])
+                if not matched:
+                    continue
+                metrics = score_repo(repo, matched)
+                item = {
+                    "name": name,
+                    "description": (repo.get("description") or "").strip(),
+                    "url": repo.get("html_url"),
+                    "category": category["name"],
+                    "matched_terms": matched,
+                    "topics": repo.get("topics") or [],
+                    "language": repo.get("language"),
+                    "updated": repo.get("pushed_at"),
+                    **metrics,
+                    "access_class": "open-source candidate; verify source and model licences",
+                    "hosted_free_plan": "not assessed by GitHub metadata",
+                    "commercial_rights": "not assessed"
+                }
+                old = found.get(name)
+                if old is None or (item["relevance"], item["score"]) > (old["relevance"], old["score"]):
+                    found[name] = item
+            time.sleep(1.1)
+
+    items = list(found.values())
+    # Relevance is the first sort key; stars alone must not make an unrelated project rank highly.
+    items.sort(key=lambda x: (x["relevance"], x["score"], x["stars"]), reverse=True)
+    return items
+
+
+def render_report(source_state: dict, projects: list[dict], out_dir: Path) -> str:
+    today = utc_now().date().isoformat()
+    sources = source_state["sources"]
+    tool_rows = []
+    for tool in CATALOG["tools"]:
+        statuses = [
+            sources.get(s["url"], {}).get("status", "not checked")
+            for s in tool.get("sources", [])
+        ]
+        changed = any(sources.get(s["url"], {}).get("content_changed") for s in tool.get("sources", []))
+        tool_rows.append((tool, statuses, changed))
+
+    lines = [
+        f"# Raven Free AI Tools Scout — {today}", "",
+        f"> Reviewed product catalogue: {CATALOG['reviewed_on']}. Automated source reachability checked: {today}.",
+        "> Important: the automation detects unavailable or changed source pages; it does not automatically certify plan terms or rights.",
+        "",
+        "## Executive decision",
+        "",
+        "There is no verified unlimited, watermark-free, commercially cleared browser AI video generator in this catalogue. The strongest $0 path is to combine free stock footage, a genuinely free manual editor, and free graphics. Treat hosted generative video offers as trials unless their plan and usage rights are proven.",
+        "",
+        "## Recommended $0 production stack",
+        "",
+        "| Stage | Recommended tool | Why it qualifies |",
+        "|---|---|---|"
+    ]
+    priority_ids = ["pexels", "pixabay", "clipchamp-personal", "invideo-manual-editor", "canva-free"]
+    by_id = {t["id"]: t for t in CATALOG["tools"]}
+    for ident in priority_ids:
+        t = by_id[ident]
+        lines.append(f"| {t['category']} | [{t['name']}]({t['url']}) | {t['fit']} |")
+    lines += ["", "## Product catalogue: free access and restrictions", "",
+              "| Tool | Access class | Exact free scope / catch | Watermark / rights warning | Verdict |",
+              "|---|---|---|---|---|"]
+    for tool, statuses, changed in tool_rows:
+        scope = tool["free_scope"].replace("|", "\\|")
+        warning = (tool.get("watermark", "") + " " + tool.get("rights", "")).replace("|", "\\|")
+        verdict = tool["verdict"] + ( " [SOURCE CHANGED — re-review]" if changed else "")
+        lines.append(f"| [{tool['name']}]({tool['url']}) | {tool['access_class']} | {scope} | {warning} | {verdict} |")
+
+    lines += ["", "## Source-page health", "",
+              "A reachable page is not proof that the listed plan is still unchanged. Any detected content change should trigger a human review before relying on the old limits.",
+              "",
+              "| Tool source | HTTP status | Content changed since previous automated scan? |",
+              "|---|---:|---|"]
+    for tool in CATALOG["tools"]:
+        for src in tool.get("sources", []):
+            entry = sources.get(src["url"], {})
+            lines.append(f"| [{tool['name']} — {src.get('kind','source')}]({src['url']}) | {entry.get('http_status') or entry.get('status','unknown')} | {'Yes' if entry.get('content_changed') else 'No / first check'} |")
+
+    lines += ["", "## GitHub open-source project discoveries", "",
+              f"**{len(projects)} relevant repository candidates** passed category-specific metadata filtering. These are projects to inspect, not verified free hosted services.",
+              "",
+              "| Relevance | Project | Category | Stars | Licence metadata | Last update |",
+              "|---:|---|---|---:|---|---|"]
+    for p in projects[:CONFIG.get("max_reported_candidates", 25)]:
+        licence = p["licence"]
+        lines.append(f"| {p['relevance']}/5 | [{p['name']}]({p['url']}) | {p['category']} | {p['stars']} | {licence} | {(p['updated'] or 'unknown')[:10]} |")
+    if not projects:
+        lines.append("| — | No candidates passed the relevance filter on this run | — | — | — | — |")
+
+    lines += ["", "### Project discovery rules", "",
+              "- Only repository names, descriptions and topics are matched; broad full-README searches are avoided because they create unrelated hits.",
+              "- Relevance is ranked separately from stars, maintenance and licence metadata.",
+              "- A detected SPDX licence does not automatically cover model weights, datasets, dependencies or third-party assets.",
+              "- No repository is called a usable browser tool unless its separate product and free plan have been checked.",
+              "",
+              "## Important no-go / limited options", "",
+              "- **Fliki:** 3 minutes/month at 720p with watermark; commercial rights are on paid plans.",
+              "- **HeyGen:** 3 videos/month, max 1 minute, 720p watermark.",
+              "- **Runway:** 125 one-time credits and watermark; not recurring.",
+              "- **PixVerse:** free credits are advertised, but the published terms restrict commercial use to paid services.",
+              "- **ElevenLabs Free:** 10,000 credits/month, but the pricing page lists commercial licence from Starter, not Free.",
+              "- **Gling:** 1 hour/month AI-edited media, but free MP4 exports are watermarked.",
+              "",
+              "## Operating policy", "",
+              "- No paid credits, paid trials, subscriptions, model APIs or third-party billing.",
+              "- No generated output should be published until commercial rights and export conditions are verified.",
+              "- Verify a short sample export before committing a full edit to any tool whose watermark or quota rules are ambiguous.",
+              "",
+              "## Review date", "",
+              f"Manual product fact review: {CATALOG['reviewed_on']}. Automated run: {today} UTC."
+    ]
+    return "\n".join(lines) + "\n"
 
 
 def main() -> int:
-    seen = {}
-    for category in CONFIG["categories"]:
-        for query in category["queries"]:
-            full_query = f'{query} in:name,description,readme'
-            for repo in search_repositories(full_query):
-                key = repo.get("full_name")
-                if key:
-                    seen[key] = (category["name"], repo)
-            time.sleep(1.2)
-
-    results = []
-    for category_name, repo in seen.values():
-        points, reasons = score(repo)
-        license_info = repo.get("license") or {}
-        results.append({
-            "category": category_name,
-            "name": repo.get("full_name"),
-            "description": clean(repo.get("description")),
-            "url": repo.get("html_url"),
-            "stars": repo.get("stargazers_count", 0),
-            "license": license_info.get("spdx_id") or "Not detected",
-            "license_url": license_info.get("url"),
-            "language": repo.get("language"),
-            "updated": repo.get("pushed_at"),
-            "created": repo.get("created_at"),
-            "score": points,
-            "score_reasons": reasons,
-            "topics": repo.get("topics", []),
-            "access_class": "Open-source candidate — verify licence and run requirements",
-            "hosted_free_tier": "Not assessed by GitHub metadata; verify official pricing",
-            "watermark_export_commercial": "Not verified",
-        })
-
-    results.sort(key=lambda item: (item["score"], item["stars"]), reverse=True)
-    today = dt.datetime.now(dt.timezone.utc).date().isoformat()
     out_dir = ROOT / "reports"
     out_dir.mkdir(exist_ok=True)
-    payload = {"checked_utc": today, "count": len(results), "results": results}
-    (out_dir / f"{today}.json").write_text(
-        json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+
+    source_state = check_official_sources(out_dir)
+    projects = discover_projects()
+
+    date = utc_now().date().isoformat()
+    (out_dir / "discovery.json").write_text(
+        json.dumps({"checked_utc": date, "count": len(projects), "projects": projects}, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8"
     )
-
-    lines = [
-        f"# Free AI Tools Scout — {today}",
-        "",
-        f"> Discovered {len(results)} GitHub project candidates. This is discovery, not proof that a product has a usable $0 hosted plan.",
-        "",
-        "## Best-scoring project candidates",
-        "",
-        "| Score | Project | Category | Stars | Licence metadata | Last updated |",
-        "|---:|---|---|---:|---|---|"
-    ]
-    for item in results[:40]:
-        name = item["name"] or "Unknown"
-        url = item["url"] or ""
-        project = f"[{name}]({url})" if url else name
-        lines.append(
-            f'| {item["score"]} | {project} | {item["category"]} | '
-            f'{item["stars"]} | {item["license"]} | {str(item["updated"] or "Unknown")[:10]} |'
-        )
-    lines += [
-        "",
-        "## Interpretation",
-        "",
-        "- A high score indicates discoverability signals (community, maintenance, licence metadata and README), not product quality or safety.",
-        "- GitHub licence metadata does not establish hosted service pricing, commercial-use terms for model weights, or export restrictions.",
-        "- Browser-based free tiers, watermarks, quotas, queue access and 9:16 export require manual verification against official product/pricing pages.",
-        "- Projects without a clear licence must not be treated as reusable open source.",
-        "",
-        "## Detailed candidate notes",
-        ""
-    ]
-    for item in results[:40]:
-        lines += [
-            f'### {item["name"]}',
-            "",
-            item["description"] or "No description supplied.",
-            "",
-            f'- Category: {item["category"]}',
-            f'- Licence metadata: {item["license"]}',
-            f'- Updated: {item["updated"] or "Unknown"}',
-            f'- Score: {item["score"]}/9 ({", ".join(item["score_reasons"])})',
-            f'- Local/browser requirements: inspect the official README; not inferred.',
-            f'- Hosted free tier, watermarks, export and commercial rights: not verified.',
-            f'- Repository: {item["url"]}',
-            ""
-        ]
-
-    (out_dir / "latest.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"Wrote {len(results)} candidates to reports/{today}.json and reports/latest.md")
+    (out_dir / "source_status.json").write_text(
+        json.dumps(source_state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    report = render_report(source_state, projects, out_dir)
+    (out_dir / "latest.md").write_text(report, encoding="utf-8")
+    (out_dir / f"{date}.md").write_text(report, encoding="utf-8")
+    print(f"Report updated: {len(projects)} relevant GitHub candidates; {len(source_state['sources'])} official source pages checked.")
     return 0
 
 
