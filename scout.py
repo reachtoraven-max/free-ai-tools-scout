@@ -22,6 +22,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 ROOT = Path(__file__).resolve().parent
 CONFIG = json.loads((ROOT / "config" / "searches.json").read_text(encoding="utf-8"))
 CATALOG = json.loads((ROOT / "config" / "verified_tools.json").read_text(encoding="utf-8"))
+PROJECTS = json.loads((ROOT / "config" / "verified_projects.json").read_text(encoding="utf-8"))
 API = "https://api.github.com"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 HEADERS = {
@@ -265,20 +266,35 @@ def render_report(source_state: dict, projects: list[dict], out_dir: Path) -> st
 
     lines += ["", "## Source-page health", "",
               "A reachable page is not proof that the listed plan is still unchanged. Any detected content change should trigger a human review before relying on the old limits.",
+              "HTTP 403 usually means the vendor blocks automated fetches; it is not evidence that the product is down. The manual source review above remains the basis for the stated plan facts.",
               "",
               "| Tool source | HTTP status | Content changed since previous automated scan? |",
               "|---|---:|---|"]
     for tool in CATALOG["tools"]:
         for src in tool.get("sources", []):
             entry = sources.get(src["url"], {})
-            lines.append(f"| [{tool['name']} — {src.get('kind','source')}]({src['url']}) | {entry.get('http_status') or entry.get('status','unknown')} | {'Yes' if entry.get('content_changed') else 'No / first check'} |")
+            lines.append(f"| [{tool['name']} — {src.get('kind','source')}]({src['url']}) | {("403 (automated access blocked)" if entry.get("http_status") == 403 else (entry.get("http_status") or entry.get("status","unknown")))} | {'Yes' if entry.get('content_changed') else 'No / first check'} |")
 
+    lines += ["", "## Reviewed open-source project shortlist", "",
+              "These projects were manually inspected beyond their search snippets. The verdict below accounts for your browser-first Windows workflow; source-code licences do not automatically license bundled models or generated media.",
+              "",
+              "| Project | What it really does | Fit for Raven |",
+              "|---|---|---|"]
+    for project in PROJECTS["projects"]:
+        lines.append(f"| [{project['name']}]({project['repo_url']}) | {project['capability']} | **{project['verdict']}** {project['fit']} |")
+    lines += ["", "### Best browser-first candidate",
+              "",
+              f"**[{PROJECTS['browser_recommendation']['name']}]({PROJECTS['browser_recommendation']['browser_url']})** — {PROJECTS['browser_recommendation']['reason']}",
+              "",
+              "It is an editor and browser production workspace, not a free hosted text-to-video model. For generative video, its documented route requires local ComfyUI/GPU setup or a provider key, so do not connect paid providers.",
+              "",
+              "## Automated GitHub discovery (unreviewed leads)", ""]
     lines += ["", "## GitHub open-source project discoveries", "",
-              f"**{len(projects)} relevant repository candidates** passed category-specific metadata filtering. These are projects to inspect, not verified free hosted services.",
+              f"**{len(projects)} raw repository candidates** passed a metadata keyword filter. They are unreviewed leads, not recommendations or verified free hosted services.",
               "",
               "| Relevance | Project | Category | Stars | Licence metadata | Last update |",
               "|---:|---|---|---:|---|---|"]
-    for p in projects[:CONFIG.get("max_reported_candidates", 25)]:
+    for p in projects[:CONFIG.get("max_reported_candidates", 10)]:
         licence = p["licence"]
         lines.append(f"| {p['relevance']}/5 | [{p['name']}]({p['url']}) | {p['category']} | {p['stars']} | {licence} | {(p['updated'] or 'unknown')[:10]} |")
     if not projects:
@@ -295,7 +311,7 @@ def render_report(source_state: dict, projects: list[dict], out_dir: Path) -> st
               "- **HeyGen:** 3 videos/month, max 1 minute, 720p watermark.",
               "- **Runway:** 125 one-time credits and watermark; not recurring.",
               "- **PixVerse:** free credits are advertised, but the published terms restrict commercial use to paid services.",
-              "- **Google Flow:** non-subscribers get 50 credits/day where video generation is available, but video generation can be blocked at peak times; Google says generated media is watermarked in India outside the Ultra 20x plan."
+              "- **Google Flow:** non-subscribers get 50 credits/day where video generation is available, but video generation can be blocked at peak times; Google says generated media is watermarked in India outside the Ultra 20x plan.",
               "- **ElevenLabs Free:** 10,000 credits/month, but the pricing page lists commercial licence from Starter, not Free.",
               "- **Gling:** 1 hour/month AI-edited media, but free MP4 exports are watermarked.",
               "",
