@@ -1,34 +1,46 @@
 # Free AI Tools Scout
 
-A no-paid-API scout for discovering and evaluating genuinely free AI tools and open-source alternatives.
+A zero-cost research scout for finding usable free tools and credible open-source alternatives for **Raven Mystery Studio**.
 
-## What it does
+## What the scout now does
 
-- Searches GitHub repositories and public project metadata for AI tools and alternatives.
-- Scores candidates using evidence such as licence, maintenance, documentation, releases and project metadata.
-- Produces a dated Markdown report in `reports/`.
-- Separates open-source/self-hostable projects from hosted free tiers, free trials and freemium products.
-- Prioritizes browser-based tools before local-install options.
+1. Maintains a hand-reviewed catalogue of real products and their free-plan restrictions.
+2. Checks whether official product/pricing/licence source pages are reachable and flags when their content changes.
+3. Searches GitHub for relevant open-source projects using category-specific matching, then filters noisy or unrelated repositories.
+4. Separates genuinely useful production building blocks from limited trials, watermark-only plans, local-install projects, and tools with unverified commercial rights.
+5. Publishes a dated report to `reports/latest.md`.
 
-## Important limitations
+## Start here
 
-This first version uses public GitHub metadata only. It does **not** prove that a hosted product's free plan is currently available, has usable limits, permits commercial use, or exports without watermarks. Those items are labelled for manual verification rather than guessed. Repository licence metadata is a useful signal, not legal advice.
+- [Latest report](reports/latest.md)
+- [Detailed free-tool catalogue](config/verified_tools.json)
+- [Latest GitHub project discoveries](reports/discovery.json)
+- [Scout charter](AGENT.md)
 
-No paid API keys, paid model calls, or third-party subscriptions are required. The scheduled workflow uses GitHub Actions and the unauthenticated GitHub API, with low request volume.
+## What counts as "free"
 
-## Run it
+The report uses separate labels:
+- **Free production tool** — an ongoing $0 tier or free media licence with clearly stated usable scope.
+- **Free but restricted** — usable, but limited by credits, duration, resolution, watermark, or other conditions.
+- **Trial / one-time allowance** — not a sustainable recurring free plan.
+- **Open-source / local** — source or model weights are available, but hardware and setup may be required.
+- **Unverified** — official evidence is incomplete or conflicting.
 
-1. Open **Actions** in this repository and enable workflows if GitHub asks.
-2. Select **Free AI Tools Scout**.
-3. Select **Run workflow** to generate a report immediately.
-4. Or wait for the weekly scheduled run (Monday 04:30 UTC).
+A product does not qualify as a free production recommendation merely because it has a free sign-up or introductory credits. We do not infer watermark removal, commercial permission, or export rights from silence.
 
-The workflow commits a dated report to `reports/` and refreshes `reports/latest.md`.
+## Automation
 
-## Customize
+- GitHub Actions runs every Monday at 04:30 UTC (10:00 AM India time).
+- You can run it manually from the **Actions** tab.
+- It uses Python's standard library and public GitHub metadata. No paid API, secret key, subscription, or AI inference endpoint is required.
+- The workflow commits dated research reports back to this repository.
 
-Edit `config/searches.json` to add categories or search phrases. See `AGENT.md` for the scout's evaluation rules and reporting standards.
+The report's product catalogue is reviewed against official sources. Automated page checks only confirm source availability/content changes; they do **not** automatically certify that a product's plan terms have stayed the same.
 
-## Scope
+## Limitations
 
-Initial categories: text-to-video, image generation, image editing, voice/TTS, audio/music, video editing, captions/subtitles, avatars, research/search, automation and general creative AI.
+The project-discovery component is a deterministic research aid, not a paid LLM agent. It does not sign in to third-party services, test exports, accept terms, or spend credits. Product facts that require an account-level test are marked as such.
+
+## Add a candidate
+
+Edit `config/verified_tools.json` and include official product/pricing/licence sources, checked date, exact limits, commercial-use status, and the reason it fits (or does not fit) the channel.
