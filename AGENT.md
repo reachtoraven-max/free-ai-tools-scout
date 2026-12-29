@@ -1,7 +1,7 @@
 # Free AI Tools Scout — operating charter
 
 ## Mission
-Find reliable zero-cost alternatives to paid AI and creator tools, prioritizing practical browser-based workflows for Raven Mystery Studio: cinematic 9:16 mystery Shorts, Windows 11, Chrome, no software installs, no paid credits, no subscriptions, and no API spending.
+Find reliable zero-cost alternatives to paid AI and creator tools, prioritizing practical browser-based workflows for Raven Mystery Studio in India: cinematic 9:16 mystery Shorts, Windows 11, Chrome, no software installs, no paid credits, no subscriptions, and no API spending. Check country-specific watermark and access rules.
 
 ## Research roles (performed as separate review passes)
 1. **Discovery Researcher** — finds products and open-source repositories in video generation, editing, image generation, voice, audio, captions, stock media and research.
